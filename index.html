@@ -52,7 +52,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,24,42,.96);backdrop-f
 <header><nav class="nav">
  <a class="logo" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C182A" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></svg></i><span>HomeKitchen<em>.ca</em></span></a>
  <div class="links">
-  <a href="#builder" data-fr="Concepteur">Kitchen Builder</a><a href="#styles" data-fr="Styles">Styles</a><a href="#wood" data-fr="Bois & matériaux">Wood & Materials</a><a href="#tech" data-fr="Techno">HomeKitchen OS</a><a href="#kids" data-fr="Enfants">Kids & Safety</a><a href="#quote" data-fr="Soumission">Free Quote</a>
+  <a href="#builder" data-fr="Concepteur">Kitchen Builder</a><a href="#nextgen" data-fr="Nouvelle gén.">Next-Gen</a><a href="#styles" data-fr="Styles">Styles</a><a href="#wood" data-fr="Bois & matériaux">Wood & Materials</a><a href="#tech" data-fr="Techno">HomeKitchen OS</a><a href="#kids" data-fr="Enfants">Kids & Safety</a><a href="#quote" data-fr="Soumission">Free Quote</a>
  </div>
  <button class="lang" id="lang" aria-label="Français / English">FR</button>
  <a class="btn g call" href="tel:+18199793999">📞 <span>819-979-3999</span></a>
@@ -148,7 +148,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
  <p class="lead" style="color:#c7cfdc" data-fr="Chaque choix redessine votre cuisine et met le prix à jour. Envoyez votre design pour recevoir votre soumission et votre design 3D gratuit.">Every choice redraws your kitchen and updates the price. Send your design to get your exact quote and free 3D design.</p>
  <div class="bgrid">
   <div class="stage">
-   <div class="vt"><button class="vb on" data-vw="3d">🧊 3D</button><button class="vb" data-vw="2d" data-fr="📐 Plan technique">📐 Drawing</button><span style="flex:1"></span><button class="vb" data-cam="corner" title="Corner view">↗</button><button class="vb" data-cam="front" data-fr="Face">Front</button><button class="vb" data-cam="top" data-fr="Dessus">Top</button><button class="vb" id="nt">🌙</button><button class="vb" id="snap" data-fr="📸 Photo">📸 Photo</button></div>
+   <div class="vt"><button class="vb on" data-vw="3d">🧊 3D</button><button class="vb" data-vw="2d" data-fr="📐 Plan technique">📐 Drawing</button><span style="flex:1"></span><button class="vb" data-cam="corner" title="Corner view">↗</button><button class="vb" data-cam="front" data-fr="Face">Front</button><button class="vb" data-cam="top" data-fr="Dessus">Top</button><button class="vb" id="opn" data-fr="🚪 Ouvrir">🚪 Open</button><button class="vb" id="nt">🌙</button><button class="vb" id="snap" data-fr="📸 Photo">📸 Photo</button></div>
    <div class="canvas k3" id="k3d" aria-label="Interactive 3D view of your kitchen"><div class="hint" data-fr="Glissez pour tourner · pincez pour zoomer">Drag to rotate · pinch/scroll to zoom</div><div class="load" id="k3l">Loading 3D…</div></div>
    <div class="canvas" id="elev" aria-label="Live drawing of your kitchen" hidden></div>
    <div class="below">
@@ -159,6 +159,27 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
   </div>
   <div class="panel" id="panel"></div>
  </div>
+</div></section>
+
+<style>
+#nextgen{background:linear-gradient(180deg,#0C182A 0%,#13233c 100%);color:#fff}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.cc{background:rgba(255,255,255,.04);border:1px solid rgba(245,163,58,.25);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.ci{position:relative}.ci img{width:100%;aspect-ratio:16/10;object-fit:cover}.ci span{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--navy);font:800 12px Inter;padding:5px 10px;border-radius:99px}
+.cc .b{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}.cc p{margin:0;opacity:.82;font-size:15px}.cc button{margin-top:auto;align-self:flex-start}
+.tg2{display:flex;flex-wrap:wrap;gap:6px}.tg2 span{font-size:12px;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 9px}
+.ngg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}.ngc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}.ngc h3{font-size:18px;margin:0}.ngc p{margin:0;font-size:14px;opacity:.8;flex:1}.ngc b{color:var(--gold)}.ngc .btn{color:#fff;min-height:40px;padding:0 14px}
+@media(max-width:980px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.ngg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cg,.ngg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="nextgen"><div class="wrap">
+ <span class="tag" data-fr="Nouvelle génération">Next generation</span>
+ <h2 data-fr="Les cuisines de nouvelle génération">Next-generation kitchens</h2>
+ <p class="lead" style="color:#c7cfdc" data-fr="Six concepts HomeKitchen qui repoussent les limites. Chargez-en un dans le concepteur 3D, ouvrez les armoires, puis personnalisez tout.">Six HomeKitchen concepts that push what a kitchen can do. Load one into the 3D builder, open the cabinets, then make it yours.</p>
+ <div class="cg" id="cg"></div>
+ <h3 style="font-size:30px;margin-top:56px" data-fr="Armoires nouvelle génération">Next-generation cabinets</h3>
+ <p style="opacity:.8;max-width:70ch" data-fr="Des armoires qui bougent, s'éclairent et se rangent toutes seules. Ajoutez-les à votre design.">Cabinets that move, light up and organize themselves. Add any of them to your design — then press “Open” in the 3D view to see them work.</p>
+ <div class="ngg" id="ngg"></div>
+ <p style="opacity:.55;font-size:13px;margin-top:16px" data-fr="Concepts de design; fonctionnalités et prix confirmés à la soumission.">Design concepts; features and prices confirmed with your quote.</p>
 </div></section>
 
 <style>
@@ -396,7 +417,17 @@ const MAT=[{id:'mdf',n:'Painted MDF shaker',fr:'MDF peint shaker',f:1,paint:1,j:
  {id:'acr',n:'High-gloss acrylic',fr:'Acrylique lustré',f:1.18,paint:1,gl:1,d:'Mirror-like, handleless-friendly, easy to wipe.',dfr:'Fini miroir, facile à nettoyer.'},
  {id:'fen',n:'Anti-fingerprint matte',fr:'Mat anti-traces',f:1.24,paint:1,d:'Velvet super-matte surface that hides fingerprints.',dfr:'Surface super-mate qui cache les traces de doigts.'}];
 const COL=[{n:'Midnight Navy',fr:'Marine minuit',c:'#1f2d4a'},{n:'Arctic White',fr:'Blanc arctique',c:'#f1f2ef'},{n:'Sage',fr:'Sauge',c:'#9aaa8e'},{n:'Matte Black',fr:'Noir mat',c:'#222326'},{n:'Terracotta',fr:'Terracotta',c:'#b5654a'},{n:'Cream',fr:'Crème',c:'#ece2cc'},{n:'Emerald',fr:'Émeraude',c:'#1e4d3d'},{n:'Graphite',fr:'Graphite',c:'#4b4e54'},{n:'Dove Grey',fr:'Gris colombe',c:'#b9b8b3'}];
-const TOP=[{id:'qz',n:'Calacatta quartz',fr:'Quartz Calacatta',c:'#f4f2ee',v:'#b9b1a3',p:95},{id:'mb',n:'Carrara marble',fr:'Marbre Carrara',c:'#eceae6',v:'#9ea2a8',p:120},{id:'gr',n:'Black granite',fr:'Granit noir',c:'#1d1e21',v:'#4a4b50',p:80},{id:'bb',n:'Walnut butcher block',fr:'Bloc boucher noyer',c:'#7a4f33',v:'#4b2c18',p:75,w:1},{id:'po',n:'Concrete-look porcelain',fr:'Porcelaine effet béton',c:'#a9a8a3',v:'#8d8c88',p:110},{id:'ss',n:'Soapstone',fr:'Stéatite',c:'#4a514f',v:'#6d7673',p:130}];
+const TOP=[{id:'qz',n:'Calacatta quartz',fr:'Quartz Calacatta',c:'#f4f2ee',v:'#b9b1a3',p:95},{id:'mb',n:'Carrara marble',fr:'Marbre Carrara',c:'#eceae6',v:'#9ea2a8',p:120},{id:'gr',n:'Black granite',fr:'Granit noir',c:'#1d1e21',v:'#4a4b50',p:80},{id:'bb',n:'Walnut butcher block',fr:'Bloc boucher noyer',c:'#7a4f33',v:'#4b2c18',p:75,w:1},{id:'po',n:'Concrete-look porcelain',fr:'Porcelaine effet béton',c:'#a9a8a3',v:'#8d8c88',p:110},{id:'ss',n:'Soapstone',fr:'Stéatite',c:'#4a514f',v:'#6d7673',p:130},{id:'ds',n:'Sintered stone (ultra-compact)',fr:'Pierre frittée',c:'#d8d6d1',v:'#b9b6ae',p:140},{id:'tz',n:'Terrazzo',fr:'Terrazzo',c:'#efe9df',v:'#b9a993',p:115}];
+const DOOR=[{id:'shaker',n:'Shaker',fr:'Shaker',f:1,d:'Timeless 5-piece frame door.',dfr:'Porte classique à cadre.'},{id:'slab',n:'Slab / flat',fr:'Plate',f:.95,d:'Seamless flat fronts — modern and minimal.',dfr:'Façades plates — moderne et minimal.'},{id:'fluted',n:'Fluted / reeded',fr:'Cannelée',f:1.28,d:'Vertical reeded grooves — the 2026 designer look.',dfr:'Rainures verticales — le look designer 2026.'},{id:'glass',n:'Glass uppers + LED',fr:'Vitrées + DEL',f:1.12,d:'Glass-front uppers with lit shelves inside.',dfr:'Hauts vitrés avec tablettes éclairées.'}];
+const NG=[{id:'lift',n:'Lift-up uppers',fr:'Hauts relevables',p:1400,d:'Upper doors glide up and stay open — no more head bumps.',dfr:'Les portes du haut se relèvent et restent ouvertes.'},
+ {id:'garage',n:'Appliance garage',fr:'Garage à électros',p:1800,d:'Coffee machine & toaster hide behind a lift-up door with LED.',dfr:'Café et grille-pain cachés derrière une porte relevable éclairée.'},
+ {id:'pantry',n:'Lit walk-in pantry column',fr:'Colonne garde-manger éclairée',p:3200,d:'Floor-to-ceiling pantry, oak shelves, auto LED when opened.',dfr:'Garde-manger pleine hauteur, tablettes chêne, DEL automatiques.'},
+ {id:'shelves',n:'Floating oak shelves',fr:'Tablettes flottantes chêne',p:650,d:'Open display shelves with under-shelf light.',dfr:'Tablettes ouvertes avec éclairage.'},
+ {id:'herb',n:'Herb wall + grow light',fr:'Mur d’herbes + lumière',p:900,d:'Fresh basil all winter under a full-spectrum light.',dfr:'Basilic frais tout l’hiver sous lumière horticole.'},
+ {id:'step',n:'Kids toe-kick step',fr:'Marchepied enfant',p:380,d:'A hidden step slides out so little ones reach the sink.',dfr:'Un marchepied caché sort pour atteindre l’évier.'},
+ {id:'waste',n:'Sensor waste sorting',fr:'Tri des déchets à capteur',p:950,d:'Kick-to-open bins: garbage, recycling, compost.',dfr:'Bacs à ouverture au pied : déchets, recyclage, compost.'},
+ {id:'uv',n:'UV-C sanitizing drawer',fr:'Tiroir désinfectant UV-C',p:700,d:'Sanitizes baby bottles, phones and boards in minutes.',dfr:'Désinfecte biberons, téléphones et planches.'}];
+const ISL=[{id:'wf',n:'Waterfall stone edges',fr:'Bords cascade en pierre',p:2400},{id:'cook',n:'Cook island + pop-up downdraft',fr:'Îlot cuisson + hotte escamotable',p:2900}];
 const HW=[{id:'br',n:'Brushed brass',fr:'Laiton brossé',c:'#c79a45'},{id:'bk',n:'Matte black',fr:'Noir mat',c:'#141414'},{id:'ni',n:'Brushed nickel',fr:'Nickel brossé',c:'#b8bcc2'},{id:'no',n:'Handleless (push)',fr:'Sans poignée',c:null}];
 const BS=[{id:'zl',n:'White zellige',fr:'Zellige blanc',p:38},{id:'hb',n:'Herringbone',fr:'Chevrons',p:42},{id:'sb',n:'Subway gloss',fr:'Métro lustré',p:28},{id:'sl',n:'Full slab (matches top)',fr:'Dalle pleine',p:85}];
 const TECH=[{id:'chef',n:'ChefSense Induction',fr:'Induction ChefSense',p:2900,img:'induction',d:'Pan-detecting induction with auto-off, boil-over stop and child lock.',dfr:'Induction qui détecte la casserole, arrêt auto, verrou enfant.'},
@@ -419,13 +450,13 @@ const STY=[{n:'Midnight Navy',fr:'Marine minuit',img:'navy',s:{mat:'mdf',col:0,t
  {n:'Graphite Urban',fr:'Graphite urbain',img:'graphite',s:{mat:'fen',col:7,top:'po',hw:'bk',bs:'sl'},d:'Charcoal fronts, concrete-look tops.',dfr:'Façades charbon, comptoirs effet béton.'},
  {n:'Scandinavian Oak',fr:'Chêne scandinave',img:'oak',s:{mat:'oak',col:1,top:'qz',hw:'bk',bs:'zl'},d:'Light oak, soft white, calm and natural.',dfr:'Chêne clair, blanc doux, naturel.'}];
 
-const S={lay:'L',len:16,mat:'mdf',col:0,top:'qz',hw:'br',bs:'zl',tech:['chef','glow'],app:'smart',sty:0};
-try{const q=new URLSearchParams(location.search).get('d');if(q)Object.assign(S,JSON.parse(atob(q)));else{const l=localStorage.getItem('hkd');if(l)Object.assign(S,JSON.parse(l))}}catch(e){}
+const S={lay:'LI',len:18,mat:'mdf',col:0,top:'qz',hw:'br',bs:'zl',tech:['chef','glow','hub'],app:'smart',sty:0,door:'shaker',ng:['garage','shelves'],isl:['wf']};
+try{const q=new URLSearchParams(location.search).get('d');S.ng=S.ng||[];S.isl=S.isl||[];if(q)Object.assign(S,JSON.parse(atob(q)));else{const l=localStorage.getItem('hkd');if(l)Object.assign(S,JSON.parse(l))}}catch(e){}
 const F=(a,id)=>a.find(x=>x.id===id)||a[0];
 
 function price(){const L=F(LAY,S.lay),M=F(MAT,S.mat),T=F(TOP,S.top),B=F(BS,S.bs),A=F(APP,S.app);
- const lf=S.len*L.m, cab=lf*520*M.f, top=(lf*2.1+(S.lay==='LI'?24:0))*T.p, bs=lf*1.6*B.p, ins=3200+lf*140, hw=S.hw==='no'?lf*35:lf*18;
- const tech=S.tech.reduce((s,id)=>s+F(TECH,id).p,0);const tot=cab+top+bs+ins+hw+tech+A.p;const pct=tot>25000?.15:.10;return{lo:tot*.92,hi:tot*1.1,tot,pct}}
+ const D=F(DOOR,S.door||'shaker');const lf=S.len*L.m, cab=lf*520*M.f*D.f, top=(lf*2.1+(S.lay==='LI'?24:0))*T.p, bs=lf*1.6*B.p, ins=3200+lf*140, hw=S.hw==='no'?lf*35:lf*18;
+ const tech=S.tech.reduce((s,id)=>s+F(TECH,id).p,0)+(S.ng||[]).reduce((s,id)=>s+F(NG,id).p,0)+(S.lay==='LI'?(S.isl||[]).reduce((s,id)=>s+F(ISL,id).p,0):0);const tot=cab+top+bs+ins+hw+tech+A.p;const pct=tot>25000?.15:.10;return{lo:tot*.92,hi:tot*1.1,tot,pct}}
 
 function grain(id,c,g,sx=.012,sy=.32){return`<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${sx} ${sy}" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>`}
 function elev(){const M=F(MAT,S.mat),T=F(TOP,S.top),H=F(HW,S.hw),B=F(BS,S.bs);const wood=!M.paint;const cc=wood?M.c:COL[S.col].c;const has=id=>S.tech.includes(id);
@@ -490,6 +521,9 @@ function panel(){const M=F(MAT,S.mat);
  <div class="grp"><h3>2 · ${t('Size','Taille')}<small>${S.len} ${t('linear ft of cabinets','pi linéaires d’armoires')}</small></h3><input type="range" id="len" min="8" max="30" value="${S.len}" aria-label="Cabinet length"></div>
  <div class="grp"><h3>3 · ${t('Cabinet material','Matériau des armoires')}<small>${M.j?'Janka '+M.j:''}</small></h3><div class="chips">${chips(MAT,'mat',null,o=>o.c?`<i style="background:${o.c}"></i>`:'')}</div><p style="margin:10px 0 0;font-size:13.5px;opacity:.75">${esc(t(M.d,M.dfr))}</p></div>
  ${M.paint?`<div class="grp"><h3>4 · ${t('Colour','Couleur')}</h3><div class="chips">${COL.map((o,i)=>`<button class="chip${S.col===i?' on':''}" data-k="col" data-v="${i}"><i style="background:${o.c}"></i>${esc(t(o.n,o.fr))}</button>`).join('')}</div></div>`:''}
+ <div class="grp"><h3>${t('Door style','Style de porte')}<small>${esc(t(F(DOOR,S.door).d,F(DOOR,S.door).dfr))}</small></h3><div class="chips">${chips(DOOR,'door')}</div></div>
+ <div class="grp tech"><h3>✨ ${t('Next-gen cabinets','Armoires nouvelle génération')}<small>${(S.ng||[]).length}</small></h3><div class="chips">${NG.map(o=>`<button class="chip${(S.ng||[]).includes(o.id)?' on':''}" data-k="ng" data-v="${o.id}"><span>${(S.ng||[]).includes(o.id)?'✓ ':'+ '}${esc(t(o.n,o.fr))}</span><em>+${fmt(o.p)}</em></button>`).join('')}</div></div>
+ ${S.lay==='LI'?`<div class="grp tech"><h3>${t('Island','Îlot')}</h3><div class="chips">${ISL.map(o=>`<button class="chip${(S.isl||[]).includes(o.id)?' on':''}" data-k="isl" data-v="${o.id}"><span>${(S.isl||[]).includes(o.id)?'✓ ':'+ '}${esc(t(o.n,o.fr))}</span><em>+${fmt(o.p)}</em></button>`).join('')}</div></div>`:''}
  <div class="grp"><h3>5 · ${t('Countertop','Comptoir')}</h3><div class="chips">${chips(TOP,'top',null,o=>`<i style="background:linear-gradient(135deg,${o.c} 55%,${o.v})"></i>`)}</div></div>
  <div class="grp"><h3>6 · ${t('Hardware','Quincaillerie')}</h3><div class="chips">${chips(HW,'hw',null,o=>`<i style="background:${o.c||'transparent'}"></i>`)}</div></div>
  <div class="grp"><h3>7 · ${t('Backsplash','Dosseret')}</h3><div class="chips">${chips(BS,'bs')}</div></div>
@@ -499,26 +533,37 @@ function panel(){const M=F(MAT,S.mat);
  $('#len').oninput=e=>{S.len=+e.target.value;upd(false);$('#panel .grp:nth-child(2) small').textContent=S.len+' '+t('linear ft of cabinets','pi linéaires d’armoires')};
  $('#cp2').onclick=copyLink}
 
-function summary(){const M=F(MAT,S.mat),p=price();const rows=[[t('Layout','Disposition'),t(F(LAY,S.lay).n,F(LAY,S.lay).fr)+' · '+S.len+' ft'],[t('Cabinets','Armoires'),(M.paint?t(COL[S.col].n,COL[S.col].fr)+' · ':'')+t(M.n,M.fr)],[t('Countertop','Comptoir'),t(F(TOP,S.top).n,F(TOP,S.top).fr)],[t('Hardware','Quincaillerie'),t(F(HW,S.hw).n,F(HW,S.hw).fr)],[t('Backsplash','Dosseret'),t(F(BS,S.bs).n,F(BS,S.bs).fr)],['HomeKitchen OS',S.tech.map(id=>t(F(TECH,id).n,F(TECH,id).fr)).join(', ')||'—'],[t('Appliances','Électros'),t(F(APP,S.app).n,F(APP,S.app).fr)],[t('Estimate','Estimation'),fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct))+' ('+t('after','après')+' -'+p.pct*100+'%)']];
+function summary(){const M=F(MAT,S.mat),p=price();const rows=[[t('Layout','Disposition'),t(F(LAY,S.lay).n,F(LAY,S.lay).fr)+' · '+S.len+' ft'],[t('Cabinets','Armoires'),(M.paint?t(COL[S.col].n,COL[S.col].fr)+' · ':'')+t(M.n,M.fr)],[t('Countertop','Comptoir'),t(F(TOP,S.top).n,F(TOP,S.top).fr)],[t('Hardware','Quincaillerie'),t(F(HW,S.hw).n,F(HW,S.hw).fr)],[t('Backsplash','Dosseret'),t(F(BS,S.bs).n,F(BS,S.bs).fr)],[t('Doors','Portes'),t(F(DOOR,S.door).n,F(DOOR,S.door).fr)],[t('Next-gen','Nouvelle gén.'),(S.ng||[]).map(id=>t(F(NG,id).n,F(NG,id).fr)).concat(S.lay==='LI'?(S.isl||[]).map(id=>t(F(ISL,id).n,F(ISL,id).fr)):[]).join(', ')||'—'],['HomeKitchen OS',S.tech.map(id=>t(F(TECH,id).n,F(TECH,id).fr)).join(', ')||'—'],[t('Appliances','Électros'),t(F(APP,S.app).n,F(APP,S.app).fr)],[t('Estimate','Estimation'),fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct))+' ('+t('after','après')+' -'+p.pct*100+'%)']];
  return rows}
 function specText(){return summary().map(r=>r[0]+': '+r[1]).join('\n')}
 function link(){return location.origin+location.pathname+'?d='+btoa(JSON.stringify(S))}
 function copyLink(e){const b=e.currentTarget;navigator.clipboard.writeText(link()).then(()=>{b.textContent=t('Link copied ✓','Lien copié ✓')}).catch(()=>{b.textContent=link()})}
 
-const TK={qz:'quartz',mb:'marble',gr:'granite',bb:'wood',po:'concrete',ss:'soap'};
-function spec3(){const M=F(MAT,S.mat),T=F(TOP,S.top);return{lay:S.lay,len:S.len,paint:!!M.paint,color:COL[S.col].c,gloss:!!M.gl,matte:S.mat==='fen',wc:M.c,wg:M.g,topKind:TK[T.id],tc:T.c,tv:T.v,hw:F(HW,S.hw).c,bs:S.bs,tech:S.tech.slice(),app:S.app}}
+const TK={qz:'quartz',mb:'marble',gr:'granite',bb:'wood',po:'concrete',ss:'soap',ds:'sinter',tz:'terrazzo'};
+function spec3(){const M=F(MAT,S.mat),T=F(TOP,S.top);return{lay:S.lay,len:S.len,paint:!!M.paint,color:COL[S.col].c,gloss:!!M.gl,matte:S.mat==='fen',wc:M.c,wg:M.g,topKind:TK[T.id],tc:T.c,tv:T.v,hw:F(HW,S.hw).c,bs:S.bs,tech:S.tech.slice(),app:S.app,door:S.door||'shaker',ng:(S.ng||[]).slice(),isl:(S.isl||[]).slice()}}
 let r3t=0,k3ok=false;function r3d(){if(!k3ok)return;clearTimeout(r3t);r3t=setTimeout(()=>HK3D.render(spec3()),60)}
 function upd(redrawPanel=true){const p=price();$('#pr').textContent=fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct));$('#pro').textContent=fmt(p.lo)+' – '+fmt(p.hi);$('#sv').textContent=t('Christmas Sale','Vente de Noël')+' −'+p.pct*100+'%';
  elev();plan();if(redrawPanel)panel();r3d();const sty=STY.find(x=>x.s.col===S.col&&x.s.mat===S.mat)||STY.find(x=>x.s.mat===S.mat)||STY[S.sty]||STY[0];$('#ph').src=''+sty.img+'.jpg';$('#phl').textContent=t('Inspiration: ','Inspiration : ')+t(sty.n,sty.fr);
  $('#sum').innerHTML='<dl>'+summary().map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')+'</dl>';try{localStorage.setItem('hkd',JSON.stringify(S))}catch(e){}
  const msg=t('Hi HomeKitchen! Here is my kitchen design:','Bonjour HomeKitchen! Voici mon design de cuisine :')+'\n'+specText()+'\n'+link();$('#wa').href='https://wa.me/18199793999?text='+encodeURIComponent(msg);$('#em').href='mailto:info@homekitchen.ca?subject='+encodeURIComponent('My kitchen design')+'&body='+encodeURIComponent(msg)}
 
-document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;if(k==='tech'){S.tech=S.tech.includes(v)?S.tech.filter(x=>x!==v):[...S.tech,v]}else S[k]=k==='col'?+v:v;upd();return}
+document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;if(k==='tech'||k==='ng'||k==='isl'){const a=S[k]||[];S[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else S[k]=k==='col'?+v:v;upd();return}
  const sb=e.target.closest('[data-style]');if(sb){loadStyle(+sb.dataset.style);if(!sb.closest('.mini'))$('#builder').scrollIntoView();}
+ const cb=e.target.closest('[data-concept]');if(cb){loadConcept(+cb.dataset.concept);return}
+ const nb=e.target.closest('[data-addng]');if(nb){const id=nb.dataset.addng;S.ng=S.ng||[];if(!S.ng.includes(id))S.ng.push(id);upd();nb.textContent=t('Added ✓','Ajouté ✓');return}
  const tb=e.target.closest('[data-addtech]');if(tb){const id=tb.dataset.addtech;if(!S.tech.includes(id))S.tech.push(id);upd();tb.textContent=t('Added ✓','Ajouté ✓');}});
-function loadStyle(i){Object.assign(S,STY[i].s,{sty:i});upd();$$('.mini button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+function loadStyle(i){Object.assign(S,STY[i].s,{sty:i});if(STY[i].x)Object.assign(S,JSON.parse(JSON.stringify(STY[i].x)));upd();$$('.mini button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 
+const CON=[{n:'The Invisible Kitchen',fr:'La cuisine invisible',img:'graphite',d:'Everything hides: handleless slab fronts, appliance garage, pocket pantry, lift-up uppers. When guests arrive, it looks like furniture.',dfr:'Tout se cache : façades plates sans poignée, garage à électros, garde-manger, hauts relevables.',x:{lay:'LI',len:20,mat:'fen',col:7,top:'ds',hw:'no',bs:'sl',door:'slab',ng:['garage','pantry','lift','waste'],isl:['wf'],tech:['chef','glow','hub','air'],app:'pro'}},
+ {n:'Chef’s Cook Island',fr:'Îlot du chef',img:'black',d:'Cook facing your family: induction island with a pop-up downdraft, fluted walnut and soapstone.',dfr:'Cuisinez face à la famille : îlot induction avec hotte escamotable, noyer cannelé et stéatite.',x:{lay:'LI',len:18,mat:'wal',col:3,top:'ss',hw:'bk',bs:'sl',door:'fluted',ng:['pantry','shelves'],isl:['cook','wf'],tech:['chef','glow','air','tap'],app:'smart'}},
+ {n:'Wellness Kitchen',fr:'Cuisine bien-être',img:'oak',d:'Light oak, glass uppers glowing at night, an herb wall under grow lights and filtered touchless water.',dfr:'Chêne clair, hauts vitrés éclairés, mur d’herbes et eau filtrée sans contact.',x:{lay:'L',len:16,mat:'oak',col:1,top:'qz',hw:'bk',bs:'zl',door:'glass',ng:['herb','shelves','uv'],isl:[],tech:['tap','leak','glow','chef'],app:'smart'}},
+ {n:'Family Command Center',fr:'Centre de commande familial',img:'sage',d:'Built for real family life: Hey Kitchen screen, KidLock, a toe-kick step for little chefs and sensor bins.',dfr:'Pour la vraie vie de famille : écran Hey Kitchen, KidLock, marchepied et poubelles à capteur.',x:{lay:'LI',len:18,mat:'mdf',col:2,top:'bb',hw:'br',bs:'zl',door:'shaker',ng:['step','waste','garage','uv'],isl:['wf'],tech:['hub','kid','chef','glow','leak'],app:'smart'}},
+ {n:'Fluted Luxe',fr:'Luxe cannelé',img:'emerald',d:'Emerald reeded doors, brushed brass, Carrara marble waterfall island — the 2026 statement kitchen.',dfr:'Portes cannelées émeraude, laiton, îlot cascade en marbre — la cuisine signature 2026.',x:{lay:'LI',len:20,mat:'mdf',col:6,top:'mb',hw:'br',bs:'hb',door:'fluted',ng:['lift','pantry','shelves'],isl:['wf'],tech:['glow','chef','air','tap'],app:'pro'}},
+ {n:'Zero-Waste Smart Kitchen',fr:'Cuisine intelligente zéro déchet',img:'white',d:'PantryCam fridge, lit pantry, sensor sorting and LeakStop — waste less food, water and time.',dfr:'Frigo PantryCam, garde-manger éclairé, tri à capteur et LeakStop.',x:{lay:'U',len:20,mat:'fen',col:1,top:'tz',hw:'ni',bs:'sb',door:'slab',ng:['pantry','waste','garage'],isl:[],tech:['pan','leak','glow','chef','hub'],app:'smart'}}];
+function loadConcept(i){const c=CON[i];Object.assign(S,JSON.parse(JSON.stringify(c.x)));upd();$('#builder').scrollIntoView()}
 function statics(){
+ $('#cg').innerHTML=CON.map((c,i)=>`<article class="cc"><div class="ci"><img src="${c.img}.jpg" alt="" loading="lazy"><span>${esc(t('Concept','Concept'))} ${i+1}</span></div><div class="b"><h3>${esc(t(c.n,c.fr))}</h3><p>${esc(t(c.d,c.dfr))}</p><div class="tg2">${c.x.ng.concat(c.x.isl).map(id=>{const o=NG.find(n=>n.id===id)||ISL.find(n=>n.id===id);return o?`<span>${esc(t(o.n,o.fr))}</span>`:''}).join('')}</div><button class="btn g" data-concept="${i}">${t('Load in 3D →','Voir en 3D →')}</button></div></article>`).join('');
+ $('#ngg').innerHTML=NG.map(o=>`<div class="ngc"><h3>${esc(t(o.n,o.fr))}</h3><p>${esc(t(o.d,o.dfr))}</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>+${fmt(o.p)}</b><button class="btn o" data-addng="${o.id}">${(S.ng||[]).includes(o.id)?t('Added ✓','Ajouté ✓'):t('+ Add','+ Ajouter')}</button></div></div>`).join('');
  $('#heroStyles').innerHTML=STY.slice(0,6).map((s,i)=>`<button data-style="${i}" class="${S.sty===i?'on':''}"><img src="${s.img}.jpg" alt="" loading="lazy"><span>${esc(t(s.n,s.fr))}</span></button>`).join('');
  $('#sg').innerHTML=STY.map((s,i)=>{const M=F(MAT,s.s.mat);return`<article class="sc"><img src="${s.img}.jpg" alt="${esc(s.n)} kitchen" loading="lazy"><div class="b"><h3>${esc(t(s.n,s.fr))}</h3><div class="sw"><i style="background:${M.paint?COL[s.s.col].c:M.c}"></i><i style="background:${F(TOP,s.s.top).c}"></i><i style="background:${F(HW,s.s.hw).c||'#fff'}"></i></div><p>${esc(t(s.d,s.dfr))}</p><button class="btn n" data-style="${i}">${t('Design this style','Concevoir ce style')}</button></div></article>`}).join('');
  $('#wg').innerHTML=MAT.filter(m=>!m.paint).concat([{id:'ply',n:'Baltic birch plywood (box)',fr:'Contreplaqué de bouleau (caisson)',c:'#e8d2a8',g:'#c4a26c',j:1260,d:'What our cabinet boxes and drawers are built from: void-free, multi-layer, strong.',dfr:'Ce qui compose nos caissons et tiroirs : multicouche, sans vide, solide.'},{id:'mdf2',n:'Painted MDF door',fr:'Porte MDF peinte',c:'#1f2d4a',g:'#1f2d4a',j:0,d:'Perfectly smooth for painted colours — won’t show grain or seasonal cracks.',dfr:'Parfaitement lisse pour les couleurs peintes.'}]).map(m=>`<div class="wc"><canvas width="360" height="240" data-c="${m.c}" data-g="${m.g}" data-plain="${m.id==='mdf2'?1:0}"></canvas><div class="b"><h3>${esc(t(m.n,m.fr))}</h3><p>${esc(t(m.d,m.dfr))}</p><div class="meter">${m.j?`<span style="background:none;height:auto">Janka</span><span><i style="width:${Math.round(m.j/1900*100)}%"></i></span>`:''}<span style="background:none;height:auto">${t('Price','Prix')}</span><span><i style="width:${Math.round(((m.f||1.05)-.9)/0.8*100)}%"></i></span></div></div></div>`).join('');
@@ -556,6 +601,7 @@ try{FR=localStorage.getItem('hkl')==='fr'||(!localStorage.getItem('hkl')&&/^fr/i
 try{if(window.HK3D&&window.THREE){HK3D.init($('#k3d'));k3ok=true;$('#k3l').remove()}else throw 0}catch(e){$('#k3l').textContent='';$('#k3d').hidden=true;$('#elev').hidden=false}
 $$('[data-vw]').forEach(b=>b.onclick=()=>{$$('[data-vw]').forEach(x=>x.classList.toggle('on',x===b));const d=b.dataset.vw==='2d';$('#elev').hidden=!d;$('#k3d').hidden=d||!k3ok});
 $$('[data-cam]').forEach(b=>b.onclick=()=>{if(k3ok){HK3D.view(b.dataset.cam);$$('[data-vw]')[0].click()}});
+let openOn=false;$('#opn').onclick=()=>{openOn=!openOn;$('#opn').classList.toggle('on',openOn);if(k3ok){$$('[data-vw]')[0].click();HK3D.open(openOn)}};
 let nightOn=false;$('#nt').onclick=()=>{nightOn=!nightOn;$('#nt').classList.toggle('on',nightOn);$('#nt').textContent=nightOn?'☀️':'🌙';if(k3ok)HK3D.night(nightOn)};
 $('#snap').onclick=()=>{if(!k3ok)return;const a=document.createElement('a');a.href=HK3D.shot();a.download='my-homekitchen-design.jpg';document.body.appendChild(a);a.click();a.remove()};
 statics();upd();if(FR)lang();
