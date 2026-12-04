@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HomeKitchen.ca — Build your smart kitchen | Ottawa–Gatineau</title>
+<meta name="description" content="Design your new kitchen online: choose layout, wood, colours, countertops and smart tech, see it live with a price estimate. Ottawa–Gatineau kitchens, renos & installation. Free quote 819-979-3999.">
+<meta property="og:title" content="HomeKitchen.ca — Build your smart kitchen">
+<meta property="og:description" content="Design your kitchen online in 2 minutes. Christmas Sale: up to 15% off + free 3D design. Ottawa–Gatineau.">
+<meta property="og:image" content="hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F5A33A'/%3E%3Cpath d='M7 15l9-7 9 7v10H7z' fill='none' stroke='%230C182A' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, premium, confident local studio. IDEA: a kitchen designer's studio board — samples, drawings, price sheet.
+   PICTURE: live architectural elevation of the customer's own kitchen + real photos. COLOUR: navy #0C182A, gold #F5A33A, cream #FCF6EE (brand).
+   TYPE: Fraunces display + Inter text (brand). LAYOUT: full-bleed bands, builder as the hero tool, sticky price. */
+:root{--navy:#0C182A;--navy2:#13233c;--gold:#F5A33A;--gold2:#ffbf66;--cream:#FCF6EE;--ink:#0C182A;--mut:#5b6578;--line:#e7dfd2;--card:#fff;--r:18px}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(30px,4vw,48px)}h3{font-size:22px}
+a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lead{font-size:18px;color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn.g{background:var(--gold);color:var(--navy);box-shadow:0 10px 30px -10px rgba(245,163,58,.8)}
+.btn.o{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.n{background:var(--navy);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tag{display:inline-block;background:var(--gold);color:var(--navy);font:800 13px Inter;padding:6px 14px;border-radius:99px;margin-bottom:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.promo{background:#7a1420;color:#fff;text-align:center;font:600 14px Inter;padding:9px 16px}
+.promo b{color:var(--gold2)}.promo a{color:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(12,24,42,.96);backdrop-filter:blur(8px);color:#fff}
+.nav{display:flex;align-items:center;gap:18px;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 23px Fraunces,serif;white-space:nowrap}
+.logo i{width:38px;height:38px;border-radius:10px;background:var(--gold);display:grid;place-items:center}
+.logo em{font-style:normal;color:var(--gold)}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font:500 15px Inter;padding:8px 12px;border-radius:99px;opacity:.85}.links a:hover{opacity:1;background:rgba(255,255,255,.08)}
+.lang{background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:7px 12px;font:600 13px Inter;cursor:pointer}
+.call{white-space:nowrap}
+@media(max-width:1060px){.links{display:none}.nav .call{margin-left:auto}}
+@media(max-width:520px){.nav .call span{display:none}.logo{font-size:20px}}
+</style>
+<div class="promo">🎄 <span data-fr="Vente de Noël : jusqu'à 15 % de rabais + design 3D GRATUIT">Christmas Sale: up to 15% off + FREE 3D design</span> — <b id="cd1">ends Jan 31</b> · <a href="#builder" data-fr="Concevez votre cuisine →">Design your kitchen →</a></div>
+<header><nav class="nav">
+ <a class="logo" href="#top"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0C182A" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/></svg></i>HomeKitchen<em>.ca</em></a>
+ <div class="links">
+  <a href="#builder" data-fr="Concepteur">Kitchen Builder</a><a href="#styles" data-fr="Styles">Styles</a><a href="#wood" data-fr="Bois & matériaux">Wood & Materials</a><a href="#tech" data-fr="Techno">HomeKitchen OS</a><a href="#kids" data-fr="Enfants">Kids & Safety</a><a href="#quote" data-fr="Soumission">Free Quote</a>
+ </div>
+ <button class="lang" id="lang" aria-label="Français / English">FR</button>
+ <a class="btn g call" href="tel:+18199793999">📞 <span>819-979-3999</span></a>
+</nav></header>
+
+<style>
+.hero{position:relative;color:#fff;background:var(--navy);overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(hero.jpg) center/cover;transform:scale(1.08);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,24,42,.94) 0%,rgba(12,24,42,.72) 45%,rgba(12,24,42,.15) 100%)}
+.hero .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;min-height:min(78vh,720px)}
+.hero h1{font-size:clamp(42px,6vw,76px);margin-bottom:18px}.hero h1 em{color:var(--gold);font-style:italic;font-weight:400}
+.hero p{font-size:19px;max-width:52ch;opacity:.9}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 30px}
+.trust{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;opacity:.9}.trust b{display:block;font:700 26px Fraunces;color:var(--gold)}
+.mini{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:24px;padding:22px}
+.mini h3{font-size:20px}.mini .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.mini button{border:2px solid transparent;border-radius:14px;padding:0;overflow:hidden;cursor:pointer;background:none;color:#fff;font:600 12px Inter;text-align:center}
+.mini button img{width:100%;aspect-ratio:1;object-fit:cover}.mini button span{display:block;padding:6px 2px}
+.mini button.on{border-color:var(--gold)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;padding-block:40px}.hero::after{background:linear-gradient(180deg,rgba(12,24,42,.88),rgba(12,24,42,.8))}}
+</style>
+<section class="hero" id="top"><div class="bg"></div>
+ <div class="band"><div class="wrap in">
+  <div>
+   <span class="tag" data-fr="Ottawa · Gatineau · Cuisines intelligentes">Ottawa · Gatineau · Smart kitchens</span>
+   <h1 data-fr="La cuisine qui <em>pense avec vous.</em>">The kitchen that <em>thinks with you.</em></h1>
+   <p data-fr="Concevez votre nouvelle cuisine en ligne en 2 minutes : choisissez le bois, les couleurs, le comptoir et la technologie, voyez-la en direct avec un prix estimé. Puis nos installateurs locaux la réalisent.">Design your new kitchen online in 2 minutes — pick the wood, colours, countertop and smart tech, watch it come alive with a live price estimate. Then our local Ottawa–Gatineau installers build it.</p>
+   <div class="cta"><a class="btn g" href="#builder" data-fr="🛠️ Concevoir ma cuisine">🛠️ Build my kitchen</a><a class="btn o" href="#quote" data-fr="Soumission gratuite">Free quote</a></div>
+   <div class="trust"><div><b>9</b><span data-fr="styles signature">signature styles</span></div><div><b>10</b><span data-fr="technologies HomeKitchen OS">HomeKitchen OS tech</span></div><div><b>-15%</b><span data-fr="vente de Noël">Christmas Sale</span></div><div><b>EN/FR</b><span data-fr="service bilingue">bilingual service</span></div></div>
+  </div>
+  <div class="mini">
+   <h3 data-fr="Commencez ici : quel style êtes-vous ?">Start here: which style are you?</h3>
+   <div class="opts" id="heroStyles"></div>
+   <a class="btn g" style="width:100%;justify-content:center" href="#builder" data-fr="Personnaliser ce style →">Customize this style →</a>
+  </div>
+ </div></div>
+</section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.step{background:#fff;border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.step b{font:700 34px Fraunces;color:var(--gold)}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="wrap">
+ <h2 data-fr="Votre cuisine, en 4 étapes simples">Your kitchen in 4 simple steps</h2>
+ <div class="steps">
+  <div class="step"><b>1</b><h3 data-fr="Concevez en ligne">Design online</h3><p data-fr="Utilisez notre concepteur : disposition, bois, couleurs, comptoir, techno.">Use the builder: layout, wood, colours, countertop, tech.</p></div>
+  <div class="step"><b>2</b><h3 data-fr="Mesure gratuite">Free measure</h3><p data-fr="On vient chez vous mesurer et valider votre design.">We visit, measure and fine-tune your design.</p></div>
+  <div class="step"><b>3</b><h3 data-fr="Design 3D gratuit">Free 3D design</h3><p data-fr="Voyez votre vraie cuisine en 3D avant de signer (vente de Noël).">See your real kitchen in 3D before you sign (Christmas Sale).</p></div>
+  <div class="step"><b>4</b><h3 data-fr="Installation">Installation</h3><p data-fr="Installateurs locaux, chantier propre, garantie écrite.">Local installers, clean job site, written warranty.</p></div>
+ </div>
+</div></section>
+
+<style>
+#builder{background:var(--navy);color:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:24px}
+.stage{position:sticky;top:86px;display:grid;gap:14px}
+.canvas{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.canvas svg{display:block;width:100%;height:auto}
+.k3{position:relative;aspect-ratio:16/10;background:#e9e3d8;cursor:grab}.k3 canvas{display:block;width:100%!important;height:100%!important}
+.k3 .hint{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(12,24,42,.75);color:#fff;font-size:12px;padding:5px 10px;border-radius:99px;pointer-events:none}
+.k3 .load{position:absolute;inset:0;display:grid;place-items:center;color:#0C182A;font-weight:600}
+.vt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vb{min-height:40px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:10px;padding:4px 12px;font:600 13.5px Inter;cursor:pointer}.vb.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.photo{border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3;background:#223}
+.photo img{width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.photo span{position:absolute;left:10px;bottom:10px;background:rgba(12,24,42,.85);padding:5px 10px;border-radius:99px;font-size:12px}
+.plan{background:#0f1e33;border-radius:18px;border:1px solid rgba(255,255,255,.1);padding:10px}
+.plan svg{width:100%;height:auto;display:block}.plan small{opacity:.7;font-size:12px}
+.price{background:linear-gradient(135deg,#17294a,#0f1e33);border:1px solid rgba(245,163,58,.4);border-radius:18px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.price .big{font:700 clamp(26px,3vw,36px) Fraunces;color:var(--gold);white-space:nowrap}
+.price s{opacity:.55;white-space:nowrap}.price .save{background:#7a1420;border-radius:99px;padding:4px 10px;font:700 13px Inter;white-space:nowrap}
+.price small{flex-basis:100%;opacity:.65;font-size:12.5px}
+.panel{display:grid;gap:14px}
+.grp{background:var(--navy2);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 18px}
+.grp h3{font:700 17px Inter;margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}.grp h3 small{color:var(--gold);font-weight:600;text-align:right}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:12px;padding:6px 12px;font:500 14px Inter;cursor:pointer;display:flex;align-items:center;gap:8px;text-align:left}
+.chip.on{border-color:var(--gold);background:rgba(245,163,58,.14)}
+.chip i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.chip em{font-style:normal;opacity:.6;font-size:12px}
+.tech .chip{width:100%;justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--gold);height:30px}
+.share{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:980px){.bgrid{grid-template-columns:1fr}.stage{position:static}}
+@media(max-width:520px){.below{grid-template-columns:1fr}}
+</style>
+<section class="band" id="builder"><div class="wrap">
+ <span class="tag" data-fr="Concepteur de cuisine HomeKitchen">HomeKitchen Kitchen Builder</span>
+ <h2 data-fr="Concevez votre cuisine. Voyez-la en direct.">Build your kitchen. Watch it come alive.</h2>
+ <p class="lead" style="color:#c7cfdc" data-fr="Chaque choix redessine votre cuisine et met le prix à jour. Envoyez votre design pour recevoir votre soumission et votre design 3D gratuit.">Every choice redraws your kitchen and updates the price. Send your design to get your exact quote and free 3D design.</p>
+ <div class="bgrid">
+  <div class="stage">
+   <div class="vt"><button class="vb on" data-vw="3d">🧊 3D</button><button class="vb" data-vw="2d" data-fr="📐 Plan technique">📐 Drawing</button><span style="flex:1"></span><button class="vb" data-cam="corner" title="Corner view">↗</button><button class="vb" data-cam="front" data-fr="Face">Front</button><button class="vb" data-cam="top" data-fr="Dessus">Top</button><button class="vb" id="nt">🌙</button><button class="vb" id="snap" data-fr="📸 Photo">📸 Photo</button></div>
+   <div class="canvas k3" id="k3d" aria-label="Interactive 3D view of your kitchen"><div class="hint" data-fr="Glissez pour tourner · pincez pour zoomer">Drag to rotate · pinch/scroll to zoom</div><div class="load" id="k3l">Loading 3D…</div></div>
+   <div class="canvas" id="elev" aria-label="Live drawing of your kitchen" hidden></div>
+   <div class="below">
+    <div class="photo"><img id="ph" src="navy.jpg" alt="Real kitchen in the chosen style"><span id="phl">Inspiration: Midnight Navy</span></div>
+    <div class="plan"><svg id="plan" viewBox="0 0 300 220"></svg><small id="plt">Plan view</small></div>
+   </div>
+   <div class="price"><div><div style="font-size:13px;opacity:.75" data-fr="Estimation (installé)">Estimated, installed</div><div class="big" id="pr">$0</div></div><div><s id="pro"></s><br><span class="save" id="sv"></span></div><small data-fr="Estimation indicative pour Ottawa–Gatineau, taxes en sus. Prix final après la mesure gratuite à domicile.">Indicative estimate for Ottawa–Gatineau, taxes extra. Final price after the free in-home measure.</small></div>
+  </div>
+  <div class="panel" id="panel"></div>
+ </div>
+</div></section>
+
+<style>
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.sc{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.sc img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .5s}.sc:hover img{transform:scale(1.04)}
+.sc .b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.sc p{margin:0;color:var(--mut);font-size:15px}
+.sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.sc button{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.sg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.sg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="styles"><div class="wrap">
+ <span class="tag" data-fr="9 styles signature">9 signature styles</span>
+ <h2 data-fr="Trouvez le style qui vous ressemble">Find the style that feels like you</h2>
+ <p class="lead" data-fr="Chaque style est un point de départ complet : bois, couleur, comptoir, quincaillerie. Un clic pour le charger dans le concepteur.">Each style is a complete starting point — wood, colour, countertop, hardware. One click loads it into the builder.</p>
+ <div class="sg" id="sg"></div>
+</div></section>
+
+<style>
+#wood{background:#f4ece0}
+.wg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.wc{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.wc canvas{width:100%;aspect-ratio:3/2;display:block}
+.wc .b{padding:14px 16px}.wc h3{font-size:19px;margin-bottom:4px}.wc p{margin:4px 0 8px;font-size:14px;color:var(--mut)}
+.meter{font-size:12.5px;color:var(--mut);display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 8px;align-items:center}
+.meter span{height:7px;border-radius:9px;background:#eee;overflow:hidden}.meter span i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#d77f18)}
+.cmp{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:15px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--navy);color:#fff;font-weight:600}
+td.y{color:#1c7a45;font-weight:600}td.n{color:#a33}
+.cut{background:var(--navy);border-radius:18px;padding:16px}
+@media(max-width:980px){.wg{grid-template-columns:repeat(2,minmax(0,1fr))}.cmp{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:9px 8px}}
+</style>
+<section class="band" id="wood"><div class="wrap">
+ <span class="tag" data-fr="Labo bois & matériaux">Wood & Materials Lab</span>
+ <h2 data-fr="La qualité qu'on voit — et celle qu'on ne voit pas">The quality you see — and the quality you don't</h2>
+ <p class="lead" data-fr="Les vraies essences de bois, comparées honnêtement. La dureté Janka mesure la résistance aux coups et aux bosses.">Real wood species, compared honestly. Janka hardness measures how well a wood resists dents and dings — the higher, the tougher.</p>
+ <div class="wg" id="wg"></div>
+ <div class="cmp">
+  <div class="cut"><svg viewBox="0 0 420 300" role="img" aria-label="Cut-away of a HomeKitchen cabinet">
+   <defs><linearGradient id="ply" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e6c897"/><stop offset="1" stop-color="#c9a36a"/></linearGradient></defs>
+   <rect x="40" y="30" width="230" height="240" fill="#f1e2c4" stroke="#b58c55" stroke-width="2"/>
+   <g stroke="#b58c55" stroke-width="1" opacity=".55">
+    <line x1="40" y1="34" x2="270" y2="34"/><line x1="40" y1="38" x2="270" y2="38"/><line x1="40" y1="42" x2="270" y2="42"/></g>
+   <rect x="40" y="30" width="18" height="240" fill="url(#ply)"/><rect x="252" y="30" width="18" height="240" fill="url(#ply)"/>
+   <rect x="58" y="150" width="194" height="12" fill="url(#ply)"/>
+   <rect x="66" y="176" width="178" height="80" rx="4" fill="#fff" stroke="#9aa3b2"/>
+   <path d="M66 190h178M90 176v80" stroke="#c8cfd9"/>
+   <rect x="236" y="196" width="40" height="8" rx="4" fill="#F5A33A"/>
+   <circle cx="62" cy="80" r="11" fill="#9aa3b2"/><circle cx="62" cy="80" r="5" fill="#0C182A"/>
+   <g font-family="Inter" font-size="12" fill="#fff">
+    <line x1="49" y1="110" x2="300" y2="70" stroke="#F5A33A"/><text x="304" y="66">3/4" plywood box</text>
+    <line x1="150" y1="156" x2="300" y2="118" stroke="#F5A33A"/><text x="304" y="114">Full-depth shelves</text>
+    <line x1="74" y1="80" x2="300" y2="166" stroke="#F5A33A"/><text x="304" y="162">Soft-close hinges</text>
+    <line x1="200" y1="216" x2="300" y2="214" stroke="#F5A33A"/><text x="304" y="210">Dovetail drawer</text>
+    <line x1="276" y1="200" x2="300" y2="256" stroke="#F5A33A"/><text x="304" y="260">Full-extension slides</text>
+   </g></svg></div>
+  <div>
+   <h3 data-fr="Contreplaqué vs aggloméré : pourquoi c'est important">Plywood vs particleboard: why it matters</h3>
+   <table class="stack"><thead><tr><th></th><th>HomeKitchen 3/4" plywood</th><th data-fr="Aggloméré bas de gamme">Budget particleboard</th></tr></thead><tbody>
+    <tr><td>Water near the sink</td><td class="y">Resists swelling</td><td class="n">Swells when wet</td></tr>
+    <tr><td>Screw & hinge hold</td><td class="y">Strong, re-tightenable</td><td class="n">Strips over time</td></tr>
+    <tr><td>Weight of stone tops</td><td class="y">Carries quartz & marble</td><td class="n">Can sag</td></tr>
+    <tr><td>Expected life</td><td class="y">25+ years with care</td><td class="n">Often 8–12 years</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+</div></section>
+
+<style>
+#tech{background:radial-gradient(1200px 500px at 80% 0,#1d355c,transparent),var(--navy);color:#fff}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.tc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.tc img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.tc .b{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.tc h3{font-size:21px;margin:0}.tc h3 sup{color:var(--gold);font-size:12px}
+.tc p{margin:0;opacity:.8;font-size:15px}.tc .k{color:var(--gold);font:600 13px Inter}
+.tc button{margin-top:auto;align-self:flex-start}
+.hub{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.screen{background:#05090f;border-radius:26px;padding:14px;box-shadow:0 0 0 8px #1a2b46,0 40px 80px -30px #000}
+.scr{border-radius:16px;background:linear-gradient(160deg,#16263f,#0b1524);padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:14px}
+.w{background:rgba(255,255,255,.06);border-radius:14px;padding:12px}.w b{display:block;font:700 22px Fraunces;color:var(--gold)}
+.w.big{grid-column:span 2;display:flex;justify-content:space-between;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#3ddc84;display:inline-block;margin-right:6px;animation:pl 1.6s infinite}@keyframes pl{50%{opacity:.3}}
+@media(max-width:980px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.hub{grid-template-columns:1fr}}@media(max-width:560px){.tg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="tech"><div class="wrap">
+ <span class="tag">HomeKitchen OS™</span>
+ <h2 data-fr="Une cuisine qui vous aide vraiment">A kitchen that actually helps you</h2>
+ <p class="lead" style="color:#c7cfdc" data-fr="HomeKitchen OS regroupe la meilleure technologie de cuisine en modules simples. Ajoutez-les à votre design en un clic.">HomeKitchen OS bundles the best kitchen technology into simple modules. Add any of them to your design in one click.</p>
+ <div class="tg" id="tg"></div>
+ <div class="hub">
+  <div><h3 style="font-size:30px" data-fr="Hey Kitchen : le cerveau de votre cuisine">Hey Kitchen: the brain of your kitchen</h3>
+   <p style="opacity:.85" data-fr="Un écran mural de 15 po qui affiche vos recettes pas à pas, le calendrier familial, les minuteries et l'état de chaque module — avec commande vocale.">A 15" wall screen that shows step-by-step recipes, the family calendar, timers and the status of every module — all by voice. "Hey Kitchen, preheat for lasagna."</p>
+   <p style="opacity:.6;font-size:13px" data-fr="Les modules utilisent des appareils et capteurs du marché ; disponibilité confirmée à la soumission.">Modules use market-available appliances and sensors; availability confirmed with your quote.</p></div>
+  <div class="screen"><div class="scr">
+   <div class="w big"><div><span class="dot"></span>Hey Kitchen · <span id="clk">18:30</span></div><div style="opacity:.7">−8°C Ottawa</div></div>
+   <div class="w">ChefSense<b>Zone 2 · 180°C</b><span style="opacity:.7">Lasagna · 24 min left</span></div>
+   <div class="w">PantryCam<b>Milk low</b><span style="opacity:.7">Added to grocery list</span></div>
+   <div class="w">KidLock<b>All locked</b><span style="opacity:.7">Cleaning cabinet closed</span></div>
+   <div class="w">LeakStop<b>Dry ✓</b><span style="opacity:.7">Sink sensor OK</span></div>
+  </div></div>
+ </div>
+</div></section>
+
+<style>
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:34px;align-items:center;margin-top:20px}
+.kimg{border-radius:24px;overflow:hidden;position:relative}.kimg img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.klist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ki{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.ki h3{font-size:18px;margin-bottom:6px}.ki p{margin:0;font-size:14.5px;color:var(--mut)}
+@media(max-width:900px){.kg{grid-template-columns:1fr}.kimg img{aspect-ratio:16/10}}@media(max-width:520px){.klist{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kids"><div class="wrap">
+ <span class="tag" data-fr="Enfants & sécurité">Kids & Safety</span>
+ <h2 data-fr="Les enfants grandissent dans la cuisine. Rendons-la sécuritaire.">Kids grow up in the kitchen. Let's make it safe.</h2>
+ <div class="kg">
+  <div class="kimg"><img src="baking.jpg" alt="Mother and child baking in a bright kitchen" loading="lazy"></div>
+  <div class="klist">
+   <div class="ki"><h3 data-fr="🔥 Seul le chaudron chauffe">🔥 Only the pot gets hot</h3><p data-fr="L'induction ne chauffe que la casserole. Pas de flamme, arrêt automatique.">Induction heats only the pan. No open flame, auto shut-off, child lock.</p></div>
+   <div class="ki"><h3 data-fr="🤏 Pas de doigts pincés">🤏 No pinched fingers</h3><p data-fr="Tiroirs et portes à fermeture douce partout.">Soft-close drawers and doors, everywhere.</p></div>
+   <div class="ki"><h3 data-fr="🔒 Produits hors de portée">🔒 Cleaners out of reach</h3><p data-fr="Serrures magnétiques invisibles + alerte sur téléphone (KidLock).">Hidden magnetic locks + phone alert when opened (KidLock).</p></div>
+   <div class="ki"><h3 data-fr="⬜ Coins arrondis">⬜ Rounded corners</h3><p data-fr="Comptoirs et îlots aux coins adoucis à hauteur d'enfant.">Eased countertop and island corners at kid height.</p></div>
+   <div class="ki"><h3 data-fr="💡 Lumière la nuit">💡 Night lighting</h3><p data-fr="GlowPath s'allume doucement pour le verre d'eau de minuit.">GlowPath toe-kick lights turn on softly for the midnight glass of water.</p></div>
+   <div class="ki"><h3 data-fr="👩‍🍳 Une place pour cuisiner ensemble">👩‍🍳 A spot to cook together</h3><p data-fr="Îlot à hauteur adaptée et tabourets sécuritaires.">Island seating and a low prep zone so little chefs can help.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
+.xmas{background:linear-gradient(rgba(60,8,16,.82),rgba(12,24,42,.9)),url(holiday.jpg) center/cover;color:#fff;text-align:center}
+.xmas h2{font-size:clamp(36px,5vw,60px)}.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:28px 0}
+.of{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:20px}.of b{display:block;font:700 34px Fraunces;color:var(--gold)}
+.cdn{display:flex;justify-content:center;gap:12px;margin:10px 0 24px}.cdn div{background:rgba(0,0,0,.35);border-radius:14px;padding:10px 14px;min-width:74px}.cdn b{font:700 30px Fraunces;display:block}
+@media(max-width:860px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band xmas" id="sale"><div class="wrap">
+ <span class="tag">🎄 Christmas & New Year</span>
+ <h2 data-fr="Grande vente de Noël">Christmas Kitchen Sale</h2>
+ <div class="cdn" id="cdn"></div>
+ <div class="offers">
+  <div class="of"><b>-15%</b><span data-fr="sur les projets de plus de 25 000 $ (10 % sur les rénos complètes)">on projects over $25k (10% on full renos)</span></div>
+  <div class="of"><b>3D</b><span data-fr="design 3D gratuit pour les 25 premières réservations">free 3D design for the first 25 bookings</span></div>
+  <div class="of"><b>$450</b><span data-fr="robinet intelligent sans contact GRATUIT avec installation complète">FREE smart touchless faucet with full installation</span></div>
+  <div class="of"><b>$250</b><span data-fr="chacun quand vous référez un voisin">each when you refer a neighbour</span></div>
+ </div>
+ <a class="btn g" href="#builder" data-fr="Réserver ma place →">Claim my spot →</a>
+ <p style="font-size:13px;opacity:.7;margin-top:18px" data-fr="Code HOLIDAY2026. Du 1er déc. 2026 au 31 janv. 2027. Non cumulable. Conditions s'appliquent.">Code HOLIDAY2026. Dec 1, 2026 – Jan 31, 2027. Not combinable. Conditions apply.</p>
+</div></section>
+
+<style>
+.ba{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/9;margin-top:24px;user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 50%)}.ba .h{position:absolute;top:0;bottom:0;left:50%;width:4px;background:var(--gold);transform:translateX(-2px)}
+.ba .h::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.ba .l{position:absolute;top:14px;padding:6px 12px;border-radius:99px;font:700 13px Inter;background:rgba(12,24,42,.8);color:#fff}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+</style>
+<section class="band"><div class="wrap">
+ <h2 data-fr="Avant / après : glissez pour voir">Before / after: slide to see</h2>
+ <div class="ba" id="ba"><img src="before.jpg" alt="Kitchen before renovation"><img class="af" src="after.jpg" alt="Same kitchen after HomeKitchen renovation"><div class="h"></div><span class="l" style="left:14px" data-fr="AVANT">BEFORE</span><span class="l" style="right:14px;background:var(--gold);color:var(--navy)" data-fr="APRÈS">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Before after slider"></div>
+ <p style="font-size:13px;color:var(--mut);margin-top:10px" data-fr="Images de démonstration.">Demonstration images.</p>
+</div></section>
+
+<style>
+#quote{background:var(--navy);color:#fff}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
+.sum{background:var(--navy2);border-radius:18px;padding:18px;font-size:14.5px;border:1px solid rgba(245,163,58,.35)}
+.sum dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:6px 10px;margin:0}.sum dt{opacity:.65}.sum dd{margin:0}
+form{background:#fff;color:var(--ink);border-radius:22px;padding:24px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{font:600 14px Inter;display:grid;gap:6px}
+input,select,textarea{font:16px Inter;padding:12px 14px;border:1.5px solid #d7d0c3;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+.ok{background:#e8f6ee;color:#155c35;border-radius:14px;padding:14px;display:none}.ok.show{display:block}
+.alt{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.qg{grid-template-columns:1fr}}@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quote"><div class="wrap qg">
+ <div>
+  <span class="tag" data-fr="Soumission gratuite">Free quote</span>
+  <h2 data-fr="Recevez votre prix exact + design 3D gratuit">Get your exact price + free 3D design</h2>
+  <p style="opacity:.85" data-fr="Votre design du concepteur est joint automatiquement. Réponse le jour même, en français ou en anglais.">Your builder design is attached automatically. Same-day reply, in English or French.</p>
+  <div class="sum" id="sum"></div>
+  <p style="margin-top:18px">📞 <a href="tel:+18199793999">819-979-3999</a> · ✉️ <a href="mailto:info@homekitchen.ca">info@homekitchen.ca</a></p>
+ </div>
+ <form id="qf" novalidate>
+  <div class="two"><label><span data-fr="Nom">Name</span><input id="fn" required autocomplete="name"></label><label><span data-fr="Téléphone">Phone</span><input id="fp" type="tel" required autocomplete="tel"></label></div>
+  <div class="two"><label>Email<input id="fe" type="email" autocomplete="email"></label><label><span data-fr="Ville">City</span><select id="fc"><option>Ottawa</option><option>Gatineau</option><option>Kanata</option><option>Orléans</option><option>Barrhaven</option><option>Nepean</option><option>Aylmer</option><option>Hull</option><option>Other / Autre</option></select></label></div>
+  <div class="two"><label><span data-fr="Quand ?">When?</span><select id="ft"><option>ASAP</option><option>1–3 months</option><option>3–6 months</option><option>Just planning</option></select></label><label><span data-fr="Projet">Project</span><select id="fk"><option>New kitchen</option><option>Kitchen renovation</option><option>Cabinet refacing</option><option>Countertops only</option><option>Full home reno</option></select></label></div>
+  <label><span data-fr="Notes (optionnel)">Notes (optional)</span><textarea id="fx" rows="3"></textarea></label>
+  <button class="btn g" type="submit" style="justify-content:center" data-fr="Envoyer mon design →">Send my design →</button>
+  <div class="ok" id="ok"></div>
+  <div class="alt"><a class="btn n" id="wa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn o" id="em" href="#">Email</a><button class="btn o" type="button" id="cp" data-fr="Copier le lien du design">Copy design link</button></div>
+ </form>
+</div></section>
+
+<style>
+.faq{max-width:860px}details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}summary{font-weight:600;cursor:pointer}
+footer{background:#081120;color:#b9c3d3;font-size:14px}.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.fg h3{color:#fff;font-size:18px}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+.fab{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;gap:10px}.fab a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);text-decoration:none;font-size:24px}
+</style>
+<section class="band"><div class="wrap faq">
+ <h2>FAQ</h2>
+ <details><summary data-fr="Combien coûte une nouvelle cuisine à Ottawa ?">How much does a new kitchen cost in Ottawa?</summary><p data-fr="La plupart des projets vont de 15 000 $ à 60 000 $ selon la taille, le bois, le comptoir et la technologie. Le concepteur vous donne une estimation instantanée.">Most projects range from $15,000 to $60,000 depending on size, wood, countertop and tech. The builder above gives you an instant estimate.</p></details>
+ <details><summary data-fr="Combien de temps dure l'installation ?">How long does installation take?</summary><p data-fr="Généralement 1 à 3 semaines sur place après la fabrication des armoires.">Usually 1–3 weeks on site once cabinets are made. You get a written schedule before we start.</p></details>
+ <details><summary data-fr="Servez-vous Gatineau et en français ?">Do you serve Gatineau, in French?</summary><p data-fr="Oui ! Ottawa, Gatineau et les environs, en français et en anglais.">Yes — Ottawa, Gatineau and surrounding areas, in English and French.</p></details>
+ <details><summary data-fr="Puis-je garder mes électroménagers ?">Can I keep my appliances?</summary><p data-fr="Oui. Choisissez « Garder mes électros » dans le concepteur.">Yes. Choose "Keep my appliances" in the builder and we design around them.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap fg">
+ <div><a class="logo" href="#top" style="color:#fff">HomeKitchen<em>.ca</em></a><p data-fr="La cuisine qui pense avec vous. Cuisines neuves, rénovations et installation à Ottawa–Gatineau.">The kitchen that thinks with you. New kitchens, renovations & installation in Ottawa–Gatineau.</p></div>
+ <div><h3>Contact</h3><p>📞 <a href="tel:+18199793999">819-979-3999</a><br>✉️ <a href="mailto:info@homekitchen.ca">info@homekitchen.ca</a><br>Ottawa · Gatineau</p></div>
+ <div><h3 data-fr="Suivez-nous">Follow us</h3><p><a href="https://www.instagram.com/homekitchen.ca">Instagram</a> · <a href="https://www.facebook.com/homekitchen.ca">Facebook</a> · <a href="https://www.tiktok.com/@homekitchen.ca">TikTok</a></p><p style="opacity:.6">© 2026 HomeKitchen.ca</p></div>
+</div></footer>
+<div class="fab"><a href="https://wa.me/18199793999?text=Hi%20HomeKitchen%2C%20I%27d%20like%20a%20kitchen%20quote" style="background:#25D366;color:#fff" aria-label="WhatsApp">💬</a><a href="tel:+18199793999" style="background:var(--gold)" aria-label="Call">📞</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="kitchen3d.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let FR=false;const t=(en,fr)=>FR&&fr?fr:en;
+const money=n=>'$'+Math.round(n/100)*100..toLocaleString('en-CA');
+const fmt=n=>'$'+(Math.round(n/100)*100).toLocaleString('en-CA');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LAY=[{id:'I',n:'Straight wall',fr:'Mur droit',m:1},{id:'G',n:'Galley',fr:'Corridor',m:1.15},{id:'L',n:'L-shape',fr:'En L',m:1.2},{id:'U',n:'U-shape',fr:'En U',m:1.35},{id:'LI',n:'L + Island',fr:'L + îlot',m:1.55}];
+const MAT=[{id:'mdf',n:'Painted MDF shaker',fr:'MDF peint shaker',f:1,paint:1,j:0,d:'Smooth, moisture-resistant MDF doors, factory-painted in any colour.',dfr:'Portes MDF lisses résistantes à l’humidité, peintes en usine.'},
+ {id:'oak',n:'White Oak',fr:'Chêne blanc',f:1.38,c:'#c9a56f',g:'#8c6a3c',j:1360,d:'Straight grain, timeless, very stable. Our most-loved natural wood.',dfr:'Grain droit, intemporel, très stable.'},
+ {id:'wal',n:'Black Walnut',fr:'Noyer noir',f:1.62,c:'#6b4630',g:'#3a2416',j:1010,d:'Rich chocolate tones, luxury look, ages beautifully.',dfr:'Tons chocolat riches, allure luxueuse.'},
+ {id:'map',n:'Hard Maple',fr:'Érable dur',f:1.3,c:'#e3c9a0',g:'#b7955f',j:1450,d:'Pale, smooth and very hard — a Canadian classic.',dfr:'Pâle, lisse et très dur — un classique canadien.'},
+ {id:'che',n:'Cherry',fr:'Cerisier',f:1.48,c:'#a4583a',g:'#6b2e19',j:950,d:'Warm red-brown that deepens with time.',dfr:'Brun-rouge chaleureux qui fonce avec le temps.'},
+ {id:'hic',n:'Hickory',fr:'Noyer blanc (hickory)',f:1.34,c:'#c49a68',g:'#7a5530',j:1820,d:'The toughest domestic hardwood, bold rustic grain.',dfr:'Le bois franc le plus dur, grain rustique.'},
+ {id:'acr',n:'High-gloss acrylic',fr:'Acrylique lustré',f:1.18,paint:1,gl:1,d:'Mirror-like, handleless-friendly, easy to wipe.',dfr:'Fini miroir, facile à nettoyer.'},
+ {id:'fen',n:'Anti-fingerprint matte',fr:'Mat anti-traces',f:1.24,paint:1,d:'Velvet super-matte surface that hides fingerprints.',dfr:'Surface super-mate qui cache les traces de doigts.'}];
+const COL=[{n:'Midnight Navy',fr:'Marine minuit',c:'#1f2d4a'},{n:'Arctic White',fr:'Blanc arctique',c:'#f1f2ef'},{n:'Sage',fr:'Sauge',c:'#9aaa8e'},{n:'Matte Black',fr:'Noir mat',c:'#222326'},{n:'Terracotta',fr:'Terracotta',c:'#b5654a'},{n:'Cream',fr:'Crème',c:'#ece2cc'},{n:'Emerald',fr:'Émeraude',c:'#1e4d3d'},{n:'Graphite',fr:'Graphite',c:'#4b4e54'},{n:'Dove Grey',fr:'Gris colombe',c:'#b9b8b3'}];
+const TOP=[{id:'qz',n:'Calacatta quartz',fr:'Quartz Calacatta',c:'#f4f2ee',v:'#b9b1a3',p:95},{id:'mb',n:'Carrara marble',fr:'Marbre Carrara',c:'#eceae6',v:'#9ea2a8',p:120},{id:'gr',n:'Black granite',fr:'Granit noir',c:'#1d1e21',v:'#4a4b50',p:80},{id:'bb',n:'Walnut butcher block',fr:'Bloc boucher noyer',c:'#7a4f33',v:'#4b2c18',p:75,w:1},{id:'po',n:'Concrete-look porcelain',fr:'Porcelaine effet béton',c:'#a9a8a3',v:'#8d8c88',p:110},{id:'ss',n:'Soapstone',fr:'Stéatite',c:'#4a514f',v:'#6d7673',p:130}];
+const HW=[{id:'br',n:'Brushed brass',fr:'Laiton brossé',c:'#c79a45'},{id:'bk',n:'Matte black',fr:'Noir mat',c:'#141414'},{id:'ni',n:'Brushed nickel',fr:'Nickel brossé',c:'#b8bcc2'},{id:'no',n:'Handleless (push)',fr:'Sans poignée',c:null}];
+const BS=[{id:'zl',n:'White zellige',fr:'Zellige blanc',p:38},{id:'hb',n:'Herringbone',fr:'Chevrons',p:42},{id:'sb',n:'Subway gloss',fr:'Métro lustré',p:28},{id:'sl',n:'Full slab (matches top)',fr:'Dalle pleine',p:85}];
+const TECH=[{id:'chef',n:'ChefSense Induction',fr:'Induction ChefSense',p:2900,img:'induction',d:'Pan-detecting induction with auto-off, boil-over stop and child lock.',dfr:'Induction qui détecte la casserole, arrêt auto, verrou enfant.'},
+ {id:'glow',n:'GlowPath Lighting',fr:'Éclairage GlowPath',p:1450,img:'led',d:'Motion-sensing under-cabinet and toe-kick LEDs with a soft night mode.',dfr:'DEL sous armoires et plinthes à détection de mouvement, mode nuit.'},
+ {id:'kid',n:'KidLock Guard',fr:'KidLock',p:690,img:'baking',d:'Invisible magnetic child locks + phone alert when a locked door opens.',dfr:'Serrures magnétiques invisibles + alerte sur téléphone.'},
+ {id:'tap',n:'TouchFree Faucet',fr:'Robinet TouchFree',p:450,img:'after',d:'Touchless faucet with voice-measured fill: "fill 2 cups".',dfr:'Robinet sans contact avec remplissage vocal mesuré.'},
+ {id:'pan',n:'PantryCam Fridge',fr:'Frigo PantryCam',p:3800,img:'fridge',d:'Fridge with inside cameras — check what you need from the grocery store.',dfr:'Frigo avec caméras intérieures — vérifiez à l’épicerie.'},
+ {id:'hub',n:'Hey Kitchen Hub',fr:'Écran Hey Kitchen',p:1900,img:'voice',d:'15" wall screen: recipes, family calendar, timers, voice control.',dfr:'Écran mural 15 po : recettes, calendrier, minuteries, voix.'},
+ {id:'air',n:'AirSense Hood',fr:'Hotte AirSense',p:1600,img:'navy',d:'Hood that starts itself when it senses heat or smoke, whisper-quiet.',dfr:'Hotte qui démarre seule en détectant chaleur ou fumée.'},
+ {id:'dock',n:'PowerDock Drawer',fr:'Tiroir PowerDock',p:520,img:'white',d:'Hidden charging drawer + pop-up countertop outlets. No cable mess.',dfr:'Tiroir de recharge caché + prises escamotables.'},
+ {id:'leak',n:'LeakStop',fr:'LeakStop',p:480,img:'graphite',d:'Water sensors under the sink with automatic shut-off valve.',dfr:'Capteurs d’eau sous l’évier avec fermeture automatique.'}];
+const APP=[{id:'keep',n:'Keep my appliances',fr:'Garder mes électros',p:0},{id:'smart',n:'Smart stainless package',fr:'Ensemble inox intelligent',p:9500},{id:'pro',n:'Panel-ready premium',fr:'Premium encastré',p:18500}];
+const STY=[{n:'Midnight Navy',fr:'Marine minuit',img:'navy',s:{mat:'mdf',col:0,top:'qz',hw:'br',bs:'zl'},d:'Deep navy, brass and white quartz.',dfr:'Marine profond, laiton et quartz blanc.'},
+ {n:'Arctic White',fr:'Blanc arctique',img:'white',s:{mat:'fen',col:1,top:'qz',hw:'no',bs:'sl'},d:'Handleless, seamless, full of light.',dfr:'Sans poignée, épuré, lumineux.'},
+ {n:'Sage Farmhouse',fr:'Ferme sauge',img:'sage',s:{mat:'mdf',col:2,top:'bb',hw:'br',bs:'zl'},d:'Shaker doors, apron sink, warm wood top.',dfr:'Portes shaker, évier tablier, bois chaleureux.'},
+ {n:'Black Marble',fr:'Marbre noir',img:'black',s:{mat:'fen',col:3,top:'mb',hw:'br',bs:'sl'},d:'Matte black with dramatic veined stone.',dfr:'Noir mat et pierre veinée.'},
+ {n:'Terracotta Condo',fr:'Condo terracotta',img:'terracotta',s:{mat:'mdf',col:4,top:'po',hw:'bk',bs:'sb'},d:'Warm colour, clever condo storage.',dfr:'Couleur chaude, rangement malin.'},
+ {n:'Cream Classic',fr:'Crème classique',img:'cream',s:{mat:'mdf',col:5,top:'bb',hw:'ni',bs:'sb'},d:'Timeless cabinetry, butcher block.',dfr:'Armoires intemporelles, bloc boucher.'},
+ {n:'Emerald & Brass',fr:'Émeraude & laiton',img:'emerald',s:{mat:'mdf',col:6,top:'mb',hw:'br',bs:'hb'},d:'Rich green lacquer with polished brass.',dfr:'Laque verte riche et laiton.'},
+ {n:'Graphite Urban',fr:'Graphite urbain',img:'graphite',s:{mat:'fen',col:7,top:'po',hw:'bk',bs:'sl'},d:'Charcoal fronts, concrete-look tops.',dfr:'Façades charbon, comptoirs effet béton.'},
+ {n:'Scandinavian Oak',fr:'Chêne scandinave',img:'oak',s:{mat:'oak',col:1,top:'qz',hw:'bk',bs:'zl'},d:'Light oak, soft white, calm and natural.',dfr:'Chêne clair, blanc doux, naturel.'}];
+
+const S={lay:'L',len:16,mat:'mdf',col:0,top:'qz',hw:'br',bs:'zl',tech:['chef','glow'],app:'smart',sty:0};
+try{const q=new URLSearchParams(location.search).get('d');if(q)Object.assign(S,JSON.parse(atob(q)));else{const l=localStorage.getItem('hkd');if(l)Object.assign(S,JSON.parse(l))}}catch(e){}
+const F=(a,id)=>a.find(x=>x.id===id)||a[0];
+
+function price(){const L=F(LAY,S.lay),M=F(MAT,S.mat),T=F(TOP,S.top),B=F(BS,S.bs),A=F(APP,S.app);
+ const lf=S.len*L.m, cab=lf*520*M.f, top=(lf*2.1+(S.lay==='LI'?24:0))*T.p, bs=lf*1.6*B.p, ins=3200+lf*140, hw=S.hw==='no'?lf*35:lf*18;
+ const tech=S.tech.reduce((s,id)=>s+F(TECH,id).p,0);const tot=cab+top+bs+ins+hw+tech+A.p;const pct=tot>25000?.15:.10;return{lo:tot*.92,hi:tot*1.1,tot,pct}}
+
+function grain(id,c,g,sx=.012,sy=.32){return`<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${sx} ${sy}" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>`}
+function elev(){const M=F(MAT,S.mat),T=F(TOP,S.top),H=F(HW,S.hw),B=F(BS,S.bs);const wood=!M.paint;const cc=wood?M.c:COL[S.col].c;const has=id=>S.tech.includes(id);
+ const dark=(()=>{const h=cc.replace('#','');const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return(r*.3+g*.59+b*.11)<110})();
+ const edge=dark?'rgba(255,255,255,.14)':'rgba(0,0,0,.16)';
+ let s=`<svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg"><defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f3ec"/><stop offset="1" stop-color="#ebe4d8"/></linearGradient>
+ <linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${M.gl?.35:.12}"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9ea4ab"/><stop offset=".45" stop-color="#e4e7ea"/><stop offset="1" stop-color="#8d939a"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd28a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd28a" stop-opacity="0"/></linearGradient>
+ <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".18"/></filter>
+ ${grain('wg')}<filter id="vein"><feTurbulence type="fractalNoise" baseFrequency=".008 .03" numOctaves="4" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 2.6"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <pattern id="sub" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#fbfbfa"/><path d="M0 0H40M0 10H40M20 0V10M0 10V20M40 10V20" stroke="#d9dcdf" stroke-width="1.2"/></pattern>
+ <pattern id="zel" width="26" height="26" patternUnits="userSpaceOnUse"><rect width="26" height="26" fill="#f4f1ea"/><rect x="1" y="1" width="24" height="24" fill="#fff" opacity=".7"/><path d="M0 0H26V26" fill="none" stroke="#e2ddd2" stroke-width="1.5"/></pattern>
+ <pattern id="her" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" fill="#f2efe9"/><path d="M0 7H14V0M14 21H28V14M0 21h0" stroke="#d8d2c6" stroke-width="1.3" fill="none"/><path d="M14 7V21" stroke="#d8d2c6" stroke-width="1.3"/></pattern>
+ </defs>
+ <rect width="1000" height="560" fill="url(#wall)"/><rect y="515" width="1000" height="45" fill="#d6c7ae"/><path d="M0 515H1000" stroke="#b8a787"/>`;
+ // backsplash
+ const bsF=B.id==='sb'?'url(#sub)':B.id==='hb'?'url(#her)':B.id==='zl'?'url(#zel)':T.c;
+ s+=`<rect x="60" y="232" width="780" height="98" fill="${bsF}"/>`;if(B.id==='sl')s+=`<rect x="60" y="232" width="780" height="98" fill="${T.v}" filter="url(#vein)" opacity=".7"/>`;
+ // hood
+ if(has('air'))s+=`<path d="M440 40H560V150L610 205H390L440 150Z" fill="url(#steel)" filter="url(#sh)"/><rect x="392" y="203" width="216" height="8" fill="#7d838a"/><circle cx="590" cy="190" r="4" fill="#3ddc84"/>`;
+ else s+=`<path d="M450 40H550V160L590 206H410L450 160Z" fill="${cc}" filter="url(#sh)"/>${wood?`<path d="M450 40H550V160L590 206H410L450 160Z" fill="${M.g}" filter="url(#wg)" opacity=".55"/>`:''}`;
+ // doors helper
+ const door=(x,y,w,h,kind)=>{let d=`<g filter="url(#sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${cc}"/>`;if(wood)d+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${M.g}" filter="url(#wg)" opacity=".6"/>`;
+  if(S.mat==='mdf'||(wood&&S.mat!=='wal'))d+=`<rect x="${x+9}" y="${y+9}" width="${w-18}" height="${h-18}" fill="none" stroke="${edge}" stroke-width="3"/>`;
+  d+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#door)"/></g>`;
+  if(H.c){if(kind==='up')d+=`<rect x="${x+w-16}" y="${y+h-58}" width="5" height="44" rx="2.5" fill="${H.c}"/>`;else if(kind==='dr')d+=`<rect x="${x+w/2-28}" y="${y+12}" width="56" height="5" rx="2.5" fill="${H.c}"/>`;else d+=`<rect x="${x+w-16}" y="${y+14}" width="5" height="44" rx="2.5" fill="${H.c}"/>`}
+  else d+=`<path d="M${x+4} ${y+(kind==='up'?h-3:3)}H${x+w-4}" stroke="${edge}" stroke-width="3"/>`;return d};
+ // uppers
+ [[60,'up'],[150,'up'],[240,'up'],[330,'up'],[620,'up'],[710,'up']].forEach(([x])=>s+=door(x,40,88,168,'up'));
+ if(has('glow'))s+=`<rect x="60" y="208" width="358" height="60" fill="url(#glow)"/><rect x="620" y="208" width="178" height="60" fill="url(#glow)"/>`;
+ if(has('hub'))s+=`<g filter="url(#sh)"><rect x="660" y="244" width="130" height="76" rx="8" fill="#0b1524"/><rect x="666" y="250" width="118" height="64" rx="5" fill="#16304f"/><text x="674" y="270" font-family="Inter" font-size="11" fill="#F5A33A" font-weight="700">Hey Kitchen</text><text x="674" y="288" font-family="Inter" font-size="10" fill="#fff">Lasagna · 24 min</text><rect x="674" y="296" width="70" height="5" rx="2.5" fill="#F5A33A"/></g>`;
+ // fridge
+ s+=`<g filter="url(#sh)">${S.app==='pro'?`<rect x="852" y="40" width="108" height="470" rx="4" fill="${cc}"/>${wood?`<rect x="852" y="40" width="108" height="470" fill="${M.g}" filter="url(#wg)" opacity=".6"/>`:''}`:`<rect x="852" y="40" width="108" height="470" rx="6" fill="url(#steel)"/>`}<path d="M852 300H960" stroke="rgba(0,0,0,.25)"/><rect x="866" y="230" width="6" height="56" rx="3" fill="${H.c||'#777'}"/><rect x="866" y="314" width="6" height="56" rx="3" fill="${H.c||'#777'}"/></g>`;
+ if(has('pan'))s+=`<circle cx="944" cy="56" r="5" fill="#0b1524"/><circle cx="944" cy="56" r="2" fill="#3ddc84"/>`;
+ // countertop
+ s+=`<rect x="52" y="330" width="796" height="16" rx="3" fill="${T.c}" filter="url(#sh)"/><rect x="52" y="330" width="796" height="16" fill="${T.v}" filter="url(#${T.w?'wg':'vein'})" opacity=".8"/>`;
+ // sink + faucet
+ s+=`<rect x="150" y="327" width="130" height="5" rx="2" fill="#8d939a"/><path d="M226 330V268q0-16 16-16h12q14 0 14 14v10" fill="none" stroke="${H.c||'#b8bcc2'}" stroke-width="7" stroke-linecap="round"/>`;if(has('tap'))s+=`<circle cx="268" cy="282" r="9" fill="#3ddc84" opacity=".35"/>`;
+ // cooktop
+ s+=`<rect x="420" y="326" width="160" height="5" rx="2" fill="#111"/>`;if(has('chef'))s+=`<ellipse cx="470" cy="326" rx="26" ry="3" fill="#ff5a3c" opacity=".75"/><ellipse cx="535" cy="326" rx="20" ry="3" fill="#ff5a3c" opacity=".4"/>`;
+ // lowers
+ [[60,'lo'],[150,'lo'],[240,'lo'],[330,'lo']].forEach(([x])=>s+=door(x,350,88,150,'lo'));
+ [0,1,2].forEach(i=>s+=door(420,350+i*50,178,46,'dr'));[[620,'lo'],[710,'lo']].forEach(([x])=>s+=door(x,350,88,150,'lo'));
+ if(has('dock'))s+=`<rect x="640" y="324" width="16" height="8" rx="2" fill="#333"/><circle cx="648" cy="327" r="1.6" fill="#3ddc84"/>`;
+ if(has('kid'))s+=`<g font-family="Inter" font-size="11" fill="#fff"><rect x="62" y="476" width="84" height="20" rx="10" fill="#0C182A" opacity=".85"/><text x="74" y="490">🔒 KidLock</text></g>`;
+ if(has('leak'))s+=`<circle cx="215" cy="492" r="5" fill="#3aa0ff"/>`;
+ s+=`<rect x="60" y="500" width="780" height="15" fill="#2a2a2a" opacity=".85"/>`;if(has('glow'))s+=`<rect x="60" y="510" width="780" height="8" fill="#ffd28a" opacity=".7"/>`;
+ s+=`<g font-family="Inter" font-size="13" fill="#5b6578"><text x="60" y="548">${esc(t(F(LAY,S.lay).n,F(LAY,S.lay).fr))} · ${S.len} ft · ${esc(wood?t(M.n,M.fr):t(COL[S.col].n,COL[S.col].fr)+' '+t(M.n,M.fr))} · ${esc(t(T.n,T.fr))}</text></g></svg>`;
+ $('#elev').innerHTML=s}
+
+function plan(){const l=S.lay,c=F(MAT,S.mat).paint?COL[S.col].c:F(MAT,S.mat).c;const k=Math.min(1,S.len/30);let p=`<rect width="300" height="220" fill="#0f1e33"/><rect x="20" y="15" width="260" height="190" fill="none" stroke="#3b5276" stroke-dasharray="4 4"/>`;
+ const R=(x,y,w,h)=>p+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#F5A33A" stroke-width="1.5" rx="2"/>`;const W=120+140*k;
+ R(20,15,W,32);if(l==='L'||l==='U'||l==='LI')R(20,47,32,90+50*k);if(l==='U')R(20+W-32,47,32,90+50*k);if(l==='G')R(20,173,W,32);if(l==='LI')p+=`<rect x="110" y="110" width="${70+50*k}" height="40" fill="${c}" stroke="#F5A33A" stroke-width="1.5" rx="2"/><circle cx="120" cy="160" r="6" fill="#F5A33A"/><circle cx="145" cy="160" r="6" fill="#F5A33A"/><circle cx="170" cy="160" r="6" fill="#F5A33A"/>`;
+ $('#plan').innerHTML=p;$('#plt').textContent=t('Plan view · ','Vue en plan · ')+t(F(LAY,S.lay).n,F(LAY,S.lay).fr)}
+
+function chips(arr,key,fnName,extra){return arr.map((o,i)=>{const id=o.id??i;const on=S[key]===id;return`<button class="chip${on?' on':''}" data-k="${key}" data-v="${id}">${extra?extra(o):''}${esc(t(o.n,o.fr))}${o.p&&key!=='app'&&key!=='top'?'':''}${key==='top'?`<em>$${o.p}/sq ft</em>`:''}${key==='app'&&o.p?`<em>+${fmt(o.p)}</em>`:''}</button>`}).join('')}
+function panel(){const M=F(MAT,S.mat);
+ $('#panel').innerHTML=`
+ <div class="grp"><h3>1 · ${t('Layout','Disposition')}</h3><div class="chips">${chips(LAY,'lay')}</div></div>
+ <div class="grp"><h3>2 · ${t('Size','Taille')}<small>${S.len} ${t('linear ft of cabinets','pi linéaires d’armoires')}</small></h3><input type="range" id="len" min="8" max="30" value="${S.len}" aria-label="Cabinet length"></div>
+ <div class="grp"><h3>3 · ${t('Cabinet material','Matériau des armoires')}<small>${M.j?'Janka '+M.j:''}</small></h3><div class="chips">${chips(MAT,'mat',null,o=>o.c?`<i style="background:${o.c}"></i>`:'')}</div><p style="margin:10px 0 0;font-size:13.5px;opacity:.75">${esc(t(M.d,M.dfr))}</p></div>
+ ${M.paint?`<div class="grp"><h3>4 · ${t('Colour','Couleur')}</h3><div class="chips">${COL.map((o,i)=>`<button class="chip${S.col===i?' on':''}" data-k="col" data-v="${i}"><i style="background:${o.c}"></i>${esc(t(o.n,o.fr))}</button>`).join('')}</div></div>`:''}
+ <div class="grp"><h3>5 · ${t('Countertop','Comptoir')}</h3><div class="chips">${chips(TOP,'top',null,o=>`<i style="background:linear-gradient(135deg,${o.c} 55%,${o.v})"></i>`)}</div></div>
+ <div class="grp"><h3>6 · ${t('Hardware','Quincaillerie')}</h3><div class="chips">${chips(HW,'hw',null,o=>`<i style="background:${o.c||'transparent'}"></i>`)}</div></div>
+ <div class="grp"><h3>7 · ${t('Backsplash','Dosseret')}</h3><div class="chips">${chips(BS,'bs')}</div></div>
+ <div class="grp tech"><h3>8 · HomeKitchen OS<small>${S.tech.length} ${t('modules','modules')}</small></h3><div class="chips">${TECH.map(o=>`<button class="chip${S.tech.includes(o.id)?' on':''}" data-k="tech" data-v="${o.id}"><span>${S.tech.includes(o.id)?'✓ ':'+ '}${esc(t(o.n,o.fr))}</span><em>+${fmt(o.p)}</em></button>`).join('')}</div></div>
+ <div class="grp"><h3>9 · ${t('Appliances','Électroménagers')}</h3><div class="chips">${chips(APP,'app')}</div></div>
+ <div class="share"><a class="btn g" href="#quote">${t('Get my exact quote →','Obtenir mon prix exact →')}</a><button class="btn o" type="button" id="cp2">${t('Copy design link','Copier le lien')}</button></div>`;
+ $('#len').oninput=e=>{S.len=+e.target.value;upd(false);$('#panel .grp:nth-child(2) small').textContent=S.len+' '+t('linear ft of cabinets','pi linéaires d’armoires')};
+ $('#cp2').onclick=copyLink}
+
+function summary(){const M=F(MAT,S.mat),p=price();const rows=[[t('Layout','Disposition'),t(F(LAY,S.lay).n,F(LAY,S.lay).fr)+' · '+S.len+' ft'],[t('Cabinets','Armoires'),(M.paint?t(COL[S.col].n,COL[S.col].fr)+' · ':'')+t(M.n,M.fr)],[t('Countertop','Comptoir'),t(F(TOP,S.top).n,F(TOP,S.top).fr)],[t('Hardware','Quincaillerie'),t(F(HW,S.hw).n,F(HW,S.hw).fr)],[t('Backsplash','Dosseret'),t(F(BS,S.bs).n,F(BS,S.bs).fr)],['HomeKitchen OS',S.tech.map(id=>t(F(TECH,id).n,F(TECH,id).fr)).join(', ')||'—'],[t('Appliances','Électros'),t(F(APP,S.app).n,F(APP,S.app).fr)],[t('Estimate','Estimation'),fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct))+' ('+t('after','après')+' -'+p.pct*100+'%)']];
+ return rows}
+function specText(){return summary().map(r=>r[0]+': '+r[1]).join('\n')}
+function link(){return location.origin+location.pathname+'?d='+btoa(JSON.stringify(S))}
+function copyLink(e){const b=e.currentTarget;navigator.clipboard.writeText(link()).then(()=>{b.textContent=t('Link copied ✓','Lien copié ✓')}).catch(()=>{b.textContent=link()})}
+
+const TK={qz:'quartz',mb:'marble',gr:'granite',bb:'wood',po:'concrete',ss:'soap'};
+function spec3(){const M=F(MAT,S.mat),T=F(TOP,S.top);return{lay:S.lay,len:S.len,paint:!!M.paint,color:COL[S.col].c,gloss:!!M.gl,matte:S.mat==='fen',wc:M.c,wg:M.g,topKind:TK[T.id],tc:T.c,tv:T.v,hw:F(HW,S.hw).c,bs:S.bs,tech:S.tech.slice(),app:S.app}}
+let r3t=0,k3ok=false;function r3d(){if(!k3ok)return;clearTimeout(r3t);r3t=setTimeout(()=>HK3D.render(spec3()),60)}
+function upd(redrawPanel=true){const p=price();$('#pr').textContent=fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct));$('#pro').textContent=fmt(p.lo)+' – '+fmt(p.hi);$('#sv').textContent=t('Christmas Sale','Vente de Noël')+' −'+p.pct*100+'%';
+ elev();plan();if(redrawPanel)panel();r3d();const sty=STY.find(x=>x.s.col===S.col&&x.s.mat===S.mat)||STY.find(x=>x.s.mat===S.mat)||STY[S.sty]||STY[0];$('#ph').src=''+sty.img+'.jpg';$('#phl').textContent=t('Inspiration: ','Inspiration : ')+t(sty.n,sty.fr);
+ $('#sum').innerHTML='<dl>'+summary().map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')+'</dl>';try{localStorage.setItem('hkd',JSON.stringify(S))}catch(e){}
+ const msg=t('Hi HomeKitchen! Here is my kitchen design:','Bonjour HomeKitchen! Voici mon design de cuisine :')+'\n'+specText()+'\n'+link();$('#wa').href='https://wa.me/18199793999?text='+encodeURIComponent(msg);$('#em').href='mailto:info@homekitchen.ca?subject='+encodeURIComponent('My kitchen design')+'&body='+encodeURIComponent(msg)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;if(k==='tech'){S.tech=S.tech.includes(v)?S.tech.filter(x=>x!==v):[...S.tech,v]}else S[k]=k==='col'?+v:v;upd();return}
+ const sb=e.target.closest('[data-style]');if(sb){loadStyle(+sb.dataset.style);if(!sb.closest('.mini'))$('#builder').scrollIntoView();}
+ const tb=e.target.closest('[data-addtech]');if(tb){const id=tb.dataset.addtech;if(!S.tech.includes(id))S.tech.push(id);upd();tb.textContent=t('Added ✓','Ajouté ✓');}});
+function loadStyle(i){Object.assign(S,STY[i].s,{sty:i});upd();$$('.mini button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+
+function statics(){
+ $('#heroStyles').innerHTML=STY.slice(0,6).map((s,i)=>`<button data-style="${i}" class="${S.sty===i?'on':''}"><img src="${s.img}.jpg" alt="" loading="lazy"><span>${esc(t(s.n,s.fr))}</span></button>`).join('');
+ $('#sg').innerHTML=STY.map((s,i)=>{const M=F(MAT,s.s.mat);return`<article class="sc"><img src="${s.img}.jpg" alt="${esc(s.n)} kitchen" loading="lazy"><div class="b"><h3>${esc(t(s.n,s.fr))}</h3><div class="sw"><i style="background:${M.paint?COL[s.s.col].c:M.c}"></i><i style="background:${F(TOP,s.s.top).c}"></i><i style="background:${F(HW,s.s.hw).c||'#fff'}"></i></div><p>${esc(t(s.d,s.dfr))}</p><button class="btn n" data-style="${i}">${t('Design this style','Concevoir ce style')}</button></div></article>`}).join('');
+ $('#wg').innerHTML=MAT.filter(m=>!m.paint).concat([{id:'ply',n:'Baltic birch plywood (box)',fr:'Contreplaqué de bouleau (caisson)',c:'#e8d2a8',g:'#c4a26c',j:1260,d:'What our cabinet boxes and drawers are built from: void-free, multi-layer, strong.',dfr:'Ce qui compose nos caissons et tiroirs : multicouche, sans vide, solide.'},{id:'mdf2',n:'Painted MDF door',fr:'Porte MDF peinte',c:'#1f2d4a',g:'#1f2d4a',j:0,d:'Perfectly smooth for painted colours — won’t show grain or seasonal cracks.',dfr:'Parfaitement lisse pour les couleurs peintes.'}]).map(m=>`<div class="wc"><canvas width="360" height="240" data-c="${m.c}" data-g="${m.g}" data-plain="${m.id==='mdf2'?1:0}"></canvas><div class="b"><h3>${esc(t(m.n,m.fr))}</h3><p>${esc(t(m.d,m.dfr))}</p><div class="meter">${m.j?`<span style="background:none;height:auto">Janka</span><span><i style="width:${Math.round(m.j/1900*100)}%"></i></span>`:''}<span style="background:none;height:auto">${t('Price','Prix')}</span><span><i style="width:${Math.round(((m.f||1.05)-.9)/0.8*100)}%"></i></span></div></div></div>`).join('');
+ $$('#wg canvas').forEach(woodCanvas);
+ $('#tg').innerHTML=TECH.map(o=>`<article class="tc"><img src="${o.img}.jpg" alt="" loading="lazy"><div class="b"><span class="k">${t('Module','Module')} · +${fmt(o.p)}</span><h3>${esc(t(o.n,o.fr))}<sup>™</sup></h3><p>${esc(t(o.d,o.dfr))}</p><button class="btn o" data-addtech="${o.id}" style="color:#fff">${S.tech.includes(o.id)?t('Added ✓','Ajouté ✓'):t('+ Add to my kitchen','+ Ajouter à ma cuisine')}</button></div></article>`).join('')}
+
+function woodCanvas(cv){const x=cv.getContext('2d'),W=cv.width,H=cv.height,img=x.createImageData(W,H),d=img.data;const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const a=hex(cv.dataset.c),b=hex(cv.dataset.g);
+ if(cv.dataset.plain==='1'){x.fillStyle=cv.dataset.c;x.fillRect(0,0,W,H);const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'rgba(255,255,255,.18)');g.addColorStop(1,'rgba(0,0,0,.2)');x.fillStyle=g;x.fillRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.15)';x.lineWidth=6;x.strokeRect(26,26,W-52,H-52);return}
+ const P=new Uint8Array(512);const seed=[...cv.dataset.c].reduce((s,c)=>s+c.charCodeAt(0),0);let r=seed;for(let i=0;i<256;i++){r=(r*9301+49297)%233280;P[i]=P[i+256]=Math.floor(r/233280*256)}
+ const fade=t=>t*t*(3-2*t),n=(X,Y)=>{const xi=Math.floor(X)&255,yi=Math.floor(Y)&255,xf=X-Math.floor(X),yf=Y-Math.floor(Y);const v=(i,j)=>P[P[xi+i]+yi+j]/255;const u=fade(xf),w=fade(yf);return(v(0,0)*(1-u)+v(1,0)*u)*(1-w)+(v(0,1)*(1-u)+v(1,1)*u)*w};
+ for(let y=0;y<H;y++)for(let X=0;X<W;X++){const nx=X/W,ny=y/H;const turb=n(nx*4,ny*30)*.6+n(nx*12,ny*80)*.25;let ring=Math.sin((nx*18+turb*6+ny*.6)*Math.PI);ring=Math.pow(Math.abs(ring),.6);const fine=n(nx*60,ny*400)*.35;let k=Math.min(1,ring*.55+fine*.6+.05);const i=(y*W+X)*4;
+  for(let c=0;c<3;c++)d[i+c]=a[c]*(1-k*.75)+b[c]*k*.75;d[i+3]=255}
+ x.putImageData(img,0,0);const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(255,255,255,.08)');g.addColorStop(.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,.12)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+
+// before/after
+$('#ba input').oninput=e=>{const v=e.target.value;$('#ba .af').style.clipPath=`inset(0 0 0 ${v}%)`;$('#ba .h').style.left=v+'%'};
+// countdown
+const end=new Date(2027,0,31,23,59,59);function cd(){const ms=Math.max(0,end-new Date());const D=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;$('#cdn').innerHTML=[[D,t('days','jours')],[h,t('hours','heures')],[m,'min'],[s,'sec']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');$('#cd1').textContent=t('ends in ','fin dans ')+D+t(' days',' jours');const c=new Date();$('#clk').textContent=String(c.getHours()).padStart(2,'0')+':'+String(c.getMinutes()).padStart(2,'0')}
+cd();setInterval(cd,1000);
+
+// quote form
+$('#qf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#fn').value.trim(),ph=$('#fp').value.trim();const ok=$('#ok');if(!n||!ph){ok.className='ok show';ok.style.background='#fdecec';ok.style.color='#8a1c1c';ok.textContent=t('Please add your name and phone.','Veuillez indiquer votre nom et téléphone.');return}
+ const body={name:n,phone:ph,email:$('#fe').value,city:$('#fc').value,when:$('#ft').value,project:$('#fk').value,notes:$('#fx').value,design:specText(),design_link:link(),promo:'HOLIDAY2026',_subject:'New HomeKitchen lead: '+n+' ('+$('#fc').value+')',_template:'table'};
+ const msg=`${t('New kitchen quote request','Nouvelle demande de soumission')}\n${n} · ${ph} · ${body.email}\n${body.city} · ${body.when} · ${body.project}\n${body.notes}\n\n${specText()}\n${link()}`;
+ $('#wa').href='https://wa.me/18199793999?text='+encodeURIComponent(msg);$('#em').href='mailto:info@homekitchen.ca?subject='+encodeURIComponent(body._subject)+'&body='+encodeURIComponent(msg);
+ ok.className='ok show';ok.style.background='';ok.style.color='';ok.textContent=t('Sending…','Envoi…');
+ try{const r=await fetch('https://formsubmit.co/ajax/info@homekitchen.ca',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});if(!r.ok)throw 0;ok.textContent=t('✓ Thank you '+n+'! We received your design and will call you today. Want a faster reply? Tap WhatsApp below.','✓ Merci '+n+' ! Nous avons reçu votre design et vous appellerons aujourd’hui. Pour une réponse plus rapide, touchez WhatsApp ci-dessous.')}
+ catch(err){ok.textContent=t('Almost done — tap WhatsApp or Email below to send your design, or call 819-979-3999.','Presque fini — touchez WhatsApp ou Email ci-dessous, ou appelez le 819-979-3999.')}});
+$('#cp').onclick=copyLink;
+
+// language
+function lang(){$$('[data-fr]').forEach(el=>{if(!el.dataset.en)el.dataset.en=el.innerHTML;el.innerHTML=FR?el.dataset.fr:el.dataset.en});document.documentElement.lang=FR?'fr':'en';$('#lang').textContent=FR?'EN':'FR';statics();upd();cd()}
+$('#lang').onclick=()=>{FR=!FR;try{localStorage.setItem('hkl',FR?'fr':'en')}catch(e){}lang()};
+try{FR=localStorage.getItem('hkl')==='fr'||(!localStorage.getItem('hkl')&&/^fr/i.test(navigator.language))}catch(e){}
+try{if(window.HK3D&&window.THREE){HK3D.init($('#k3d'));k3ok=true;$('#k3l').remove()}else throw 0}catch(e){$('#k3l').textContent='';$('#k3d').hidden=true;$('#elev').hidden=false}
+$$('[data-vw]').forEach(b=>b.onclick=()=>{$$('[data-vw]').forEach(x=>x.classList.toggle('on',x===b));const d=b.dataset.vw==='2d';$('#elev').hidden=!d;$('#k3d').hidden=d||!k3ok});
+$$('[data-cam]').forEach(b=>b.onclick=()=>{if(k3ok){HK3D.view(b.dataset.cam);$$('[data-vw]')[0].click()}});
+let nightOn=false;$('#nt').onclick=()=>{nightOn=!nightOn;$('#nt').classList.toggle('on',nightOn);$('#nt').textContent=nightOn?'☀️':'🌙';if(k3ok)HK3D.night(nightOn)};
+$('#snap').onclick=()=>{if(!k3ok)return;const a=document.createElement('a');a.href=HK3D.shot();a.download='my-homekitchen-design.jpg';document.body.appendChild(a);a.click();a.remove()};
+statics();upd();if(FR)lang();
+}
+</script>
+</body>
+</html>
