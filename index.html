@@ -115,6 +115,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,24,42,.96);backdrop-f
 .canvas{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
 .canvas svg{display:block;width:100%;height:auto}
 .k3{position:relative;aspect-ratio:16/10;background:#e9e3d8;cursor:grab}.k3 canvas{display:block;width:100%!important;height:100%!important}
+.k3 .cu{position:absolute;top:10px;left:10px;right:10px;z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.k3 .cu::-webkit-scrollbar{display:none}.cub{flex:none;min-height:36px;border:0;border-radius:99px;padding:0 13px;background:rgba(12,24,42,.82);color:#fff;font:600 13px Inter;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 2px 8px rgba(0,0,0,.25)}.cub:hover,.cub.on{background:var(--gold);color:var(--navy)}.cub[data-walk]{background:var(--gold);color:var(--navy)}
 .k3 .hint{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(12,24,42,.75);color:#fff;font-size:12px;padding:5px 10px;border-radius:99px;pointer-events:none}
 .k3 .load{position:absolute;inset:0;display:grid;place-items:center;color:#0C182A;font-weight:600}
 .vt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.vb{min-height:40px;border:1.5px solid rgba(255,255,255,.22);background:transparent;color:#fff;border-radius:10px;padding:4px 12px;font:600 13.5px Inter;cursor:pointer}.vb.on{background:var(--gold);color:var(--navy);border-color:var(--gold)}
@@ -166,7 +167,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
  <div class="bgrid">
   <div class="stage">
    <div class="vt"><button class="vb on" data-vw="3d">🧊 3D</button><button class="vb" data-vw="2d" data-fr="📐 Plan technique">📐 Drawing</button><span style="flex:1"></span><button class="vb" data-cam="corner" title="Corner view">↗</button><button class="vb" data-cam="front" data-fr="Face">Front</button><button class="vb" data-cam="top" data-fr="Dessus">Top</button><button class="vb" id="opn" data-fr="🚪 Ouvrir">🚪 Open</button><button class="vb" id="wlk" data-fr="🚶 Entrer">🚶 Walk in</button><button class="vb" id="nt" title="Time of day">☀️ Day</button><button class="vb" id="snap" data-fr="📸 Photo">📸 Photo</button></div>
-   <div class="canvas k3" id="k3d" aria-label="Interactive 3D view of your kitchen"><div class="hint">Drag to rotate · tap any part to customize it</div><div class="load" id="k3l">Loading 3D…</div><div class="pk" id="pick" hidden></div><div class="wk" id="wk" hidden><span></span><button data-mv="f" aria-label="Forward">▲</button><span></span><button data-mv="l" aria-label="Left">◀</button><button data-mv="b" aria-label="Back">▼</button><button data-mv="r" aria-label="Right">▶</button><button class="x" id="wkx">Exit walk</button></div></div>
+   <div class="canvas k3" id="k3d" aria-label="Interactive 3D view of your kitchen"><div class="hint">Drag to rotate · tap any part to customize it</div><div class="cu" id="cu"><button class="cub" data-walk>🚶 <span data-en="Walk inside" data-fr2="Entrer">Walk inside</span></button><button class="cub" data-spot="sink">🚰 <span>Sink</span></button><button class="cub" data-spot="cook">🔥 <span>Cooktop</span></button><button class="cub" data-spot="island">🏝️ <span>Island</span></button><button class="cub" data-spot="wall">🧱 <span>Wall</span></button><button class="cub" data-spot="floor">🪵 <span>Floor</span></button></div><div class="load" id="k3l">Loading 3D…</div><div class="pk" id="pick" hidden></div><div class="wk" id="wk" hidden><span></span><button data-mv="f" aria-label="Forward">▲</button><span></span><button data-mv="l" aria-label="Left">◀</button><button data-mv="b" aria-label="Back">▼</button><button data-mv="r" aria-label="Right">▶</button><button class="x" id="wkx">Exit walk</button></div></div>
    <div class="canvas" id="elev" aria-label="Live drawing of your kitchen" hidden></div>
    <div class="below">
     <div class="photo"><img id="ph" src="navy.jpg" alt="Real kitchen in the chosen style"><span id="phl">Inspiration: Midnight Navy</span></div>
@@ -460,7 +461,7 @@ footer{background:#081120;color:#b9c3d3;font-size:14px}.fg{display:grid;grid-tem
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="kitchen3d.js?v=6"></script>
+<script src="kitchen3d.js?v=7"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -758,6 +759,8 @@ $$('[data-cam]').forEach(b=>b.onclick=()=>{if(k3ok){HK3D.view(b.dataset.cam);$$(
 let openOn=false;$('#opn').onclick=()=>{openOn=!openOn;$('#opn').classList.toggle('on',openOn);if(k3ok){$$('[data-vw]')[0].click();HK3D.open(openOn)}};
 const TODS=[['day','☀️ Day','☀️ Jour'],['evening','🌅 Evening','🌅 Soir'],['night','🌙 Night','🌙 Nuit'],['morning','🌄 Morning','🌄 Matin']];let todi=0;$('#nt').onclick=()=>{todi=(todi+1)%4;$('#nt').textContent=t(TODS[todi][1],TODS[todi][2]);if(k3ok)HK3D.light(TODS[todi][0])};
 const setWalk=v=>{if(!k3ok)return;HK3D.walk(v);$('#wk').hidden=!v;$('#wlk').classList.toggle('on',v);$('.k3 .hint').textContent=v?t('Drag to look around · arrows / WASD to walk · tap anything to change it','Glissez pour regarder · flèches pour marcher · touchez pour changer'):t('Drag to rotate · tap any part to customize it','Glissez pour tourner · touchez une partie pour la modifier')};
+$('#cu').addEventListener('click',e=>{const b=e.target.closest('.cub');if(!b||!k3ok)return;e.stopPropagation();$$('[data-vw]')[0].click();if(b.hasAttribute('data-walk')){setWalk(!HK3D.isWalk());$$('.cub').forEach(x=>x.classList.remove('on'));return}setWalk(true);if(!HK3D.focus(b.dataset.spot)){setWalk(false)}$$('.cub[data-spot]').forEach(x=>x.classList.toggle('on',x===b))});
+const cuLang=()=>{const L={sink:['Sink','Évier'],cook:['Cooktop','Cuisson'],island:['Island','Îlot'],wall:['Wall','Mur'],floor:['Floor','Plancher']};$$('.cub[data-spot]').forEach(b=>{b.querySelector('span').textContent=t(...L[b.dataset.spot]);b.hidden=b.dataset.spot==='island'&&S.lay!=='LI'});const w=$('.cub[data-walk] span');if(w)w.textContent=HK3D.isWalk&&k3ok&&HK3D.isWalk()?t('Exit walk','Sortir'):t('Walk inside','Entrer')};setInterval(cuLang,700);
 $('#wlk').onclick=()=>{$$('[data-vw]')[0].click();setWalk(!HK3D.isWalk())};$('#wkx').onclick=()=>setWalk(false);
 let mvT=0;$$('[data-mv]').forEach(b=>{const go=()=>{const m=b.dataset.mv;HK3D.move(m==='f'?1:m==='b'?-1:0,m==='r'?1:m==='l'?-1:0)};b.onpointerdown=e=>{e.preventDefault();go();clearInterval(mvT);mvT=setInterval(go,120)};b.onpointerup=b.onpointerleave=()=>clearInterval(mvT)});
 if(k3ok)HK3D.onPick((part,x,y)=>{curPick=part;showPick(part,x,y)});
