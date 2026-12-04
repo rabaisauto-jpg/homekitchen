@@ -783,5 +783,59 @@ $('#snap').onclick=()=>{if(!k3ok)return;const a=document.createElement('a');a.hr
 statics();upd();if(FR)lang();
 }
 </script>
+<!-- HomeKitchen cozy background music -->
+<style>
+#hkmu{position:fixed;left:16px;bottom:16px;z-index:9000;display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 12px;border:0;border-radius:999px;background:rgba(12,24,42,.88);color:#FCF6EE;font:600 13.5px Inter,system-ui,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);backdrop-filter:blur(8px);cursor:pointer;transition:transform .2s}
+#hkmu:hover{transform:translateY(-2px)}#hkmu .eq{display:flex;gap:2px;align-items:flex-end;height:16px}
+#hkmu .eq i{width:3px;background:#F5A33A;border-radius:2px;height:4px}
+#hkmu.on .eq i{animation:hkeq 1.1s ease-in-out infinite}#hkmu.on .eq i:nth-child(2){animation-delay:.25s}#hkmu.on .eq i:nth-child(3){animation-delay:.5s}#hkmu.on .eq i:nth-child(4){animation-delay:.15s}
+@keyframes hkeq{0%,100%{height:4px}50%{height:15px}}
+#hkmu.hint{animation:hkpulse 2s ease-in-out infinite}@keyframes hkpulse{0%,100%{box-shadow:0 0 0 0 rgba(245,163,58,.55)}50%{box-shadow:0 0 0 10px rgba(245,163,58,0)}}
+@media(max-width:600px){#hkmu{bottom:84px;left:12px;height:40px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){#hkmu.on .eq i,#hkmu.hint{animation:none}}
+</style>
+<button id="hkmu" type="button" aria-label="Background music"><span class="eq"><i></i><i></i><i></i><i></i></span><span id="hkmut">Cozy music</span></button>
+<script>
+(function(){
+  const SRC='cozy.mp3?v=1', LOOP_END=24*4*60/70, VOL=0.32;
+  const btn=document.getElementById('hkmu'), lab=document.getElementById('hkmut');
+  const tr=(en,fr)=>(typeof FR!=='undefined'&&FR)?fr:en;
+  let ctx=null,gain=null,buf=null,src=null,on=false,loading=null;
+  let pref=null;try{pref=localStorage.getItem('hk_music')}catch(e){}
+  function label(){lab.textContent=on?tr('Music on','Musique'):(pref==='off'?tr('Play cozy music','Musique douce'):tr('Tap for cozy music','Touchez pour la musique'))}
+  async function load(){
+    if(buf)return buf; if(loading)return loading;
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination);
+    loading=fetch(SRC).then(r=>r.arrayBuffer()).then(a=>new Promise((res,rej)=>ctx.decodeAudioData(a,res,rej))).then(b=>buf=b);
+    return loading;
+  }
+  async function play(){
+    try{
+      await load(); if(ctx.state==='suspended')await ctx.resume();
+      if(!src){src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=0;src.loopEnd=Math.min(LOOP_END,buf.duration);src.connect(gain);src.start()}
+      const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(VOL,t+3);
+      on=true;btn.classList.add('on');btn.classList.remove('hint');label();
+    }catch(e){}
+  }
+  function pause(){
+    if(!ctx)return;const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(0,t+.8);
+    setTimeout(()=>{if(!on&&ctx.state==='running')ctx.suspend()},900);
+    on=false;btn.classList.remove('on');label();
+  }
+  btn.addEventListener('click',e=>{e.stopPropagation();if(on){pause();pref='off'}else{play();pref='on'}try{localStorage.setItem('hk_music',pref)}catch(x){}});
+  // start on the visitor's first interaction (browsers block sound before that)
+  if(pref!=='off'){
+    btn.classList.add('hint');
+    const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#hkmu'))return;['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,first,true));play()};
+    ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,first,true));
+    addEventListener('load',()=>setTimeout(()=>load().catch(()=>{}),1500));
+  }
+  // pause in background tabs, resume when back
+  let wasOn=false;
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){wasOn=on;if(on)pause()}else if(wasOn){play()}});
+  label();setInterval(label,1000);
+})();
+</script>
 </body>
 </html>
