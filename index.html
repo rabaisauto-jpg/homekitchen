@@ -801,7 +801,7 @@ statics();upd();if(FR)lang();
   const btn=document.getElementById('hkmu'), lab=document.getElementById('hkmut');
   const tr=(en,fr)=>(typeof FR!=='undefined'&&FR)?fr:en;
   let ctx=null,gain=null,buf=null,src=null,on=false,loading=null;
-  let pref=null;try{pref=localStorage.getItem('hk_music')}catch(e){}
+  let pref=null;try{pref=sessionStorage.getItem('hk_music')}catch(e){}
   function label(){lab.textContent=on?tr('Music on','Musique'):(pref==='off'?tr('Play cozy music','Musique douce'):tr('Tap for cozy music','Touchez pour la musique'))}
   async function load(){
     if(buf)return buf; if(loading)return loading;
@@ -815,7 +815,7 @@ statics();upd();if(FR)lang();
       await load(); if(ctx.state==='suspended')await ctx.resume();
       if(!src){src=ctx.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=0;src.loopEnd=Math.min(LOOP_END,buf.duration);src.connect(gain);src.start()}
       const t=ctx.currentTime;gain.gain.cancelScheduledValues(t);gain.gain.setValueAtTime(gain.gain.value,t);gain.gain.linearRampToValueAtTime(VOL,t+3);
-      on=true;btn.classList.add('on');btn.classList.remove('hint');label();
+      if(ctx.state!=='running')return;on=true;btn.classList.add('on');btn.classList.remove('hint');label();
     }catch(e){}
   }
   function pause(){
@@ -823,13 +823,16 @@ statics();upd();if(FR)lang();
     setTimeout(()=>{if(!on&&ctx.state==='running')ctx.suspend()},900);
     on=false;btn.classList.remove('on');label();
   }
-  btn.addEventListener('click',e=>{e.stopPropagation();if(on){pause();pref='off'}else{play();pref='on'}try{localStorage.setItem('hk_music',pref)}catch(x){}});
+  btn.addEventListener('click',e=>{e.stopPropagation();if(on){pause();pref='off'}else{play();pref='on'}try{sessionStorage.setItem('hk_music',pref)}catch(x){}});
   // start on the visitor's first interaction (browsers block sound before that)
   if(pref!=='off'){
     btn.classList.add('hint');
-    const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#hkmu'))return;['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,first,true));play()};
-    ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,first,true));
-    addEventListener('load',()=>setTimeout(()=>load().catch(()=>{}),1500));
+    const EVS=['pointerdown','pointerup','mousedown','click','touchstart','touchend','keydown'];
+    const first=e=>{if(e.target&&e.target.closest&&e.target.closest('#hkmu'))return;if(on)return;play().then(()=>{if(ctx&&ctx.state==='running')EVS.forEach(ev=>removeEventListener(ev,first,true))})};
+    EVS.forEach(ev=>addEventListener(ev,first,true));
+    // try to start right away (allowed by Chrome for returning visitors)
+    const auto=async()=>{try{await load();ctx.resume().catch(()=>{});setTimeout(()=>{if(ctx.state==='running'&&!on&&pref!=='off')play()},300)}catch(e){}};
+    if(document.readyState==='complete')auto();else addEventListener('load',auto);
   }
   // pause in background tabs, resume when back
   let wasOn=false;
