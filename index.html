@@ -137,6 +137,19 @@ header{position:sticky;top:0;z-index:50;background:rgba(12,24,42,.96);backdrop-f
 .chip i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
 .chip em{font-style:normal;opacity:.6;font-size:12px}
 .tech .chip{width:100%;justify-content:space-between}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.zb{min-height:36px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);background:none;color:#fff;padding:4px 12px;font:600 13px Inter;cursor:pointer}.zb.on{background:#fff;color:var(--navy)}
+.sw2{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:8px}.dot2{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.25);cursor:pointer;min-height:38px;position:relative;display:grid;place-items:center;color:#fff;font:700 20px Inter;background:conic-gradient(red,orange,yellow,lime,cyan,blue,magenta,red)}.dot2:hover{transform:scale(1.12)}.cus input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.zn{margin:10px 0 0;font-size:12.5px;opacity:.7}
+.pk{position:absolute;z-index:5;width:min(330px,92%);max-height:80%;overflow:auto;background:rgba(12,24,42,.96);color:#fff;border:1px solid var(--gold);border-radius:16px;padding:14px;box-shadow:0 20px 50px -10px #000}
+.pk h4{margin:0 0 8px;font:700 16px Inter;display:flex;justify-content:space-between;align-items:center}.pk h4 button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer;min-width:44px;min-height:36px}
+.pk .chips{gap:6px}.pk .chip{min-height:38px;font-size:13px;padding:4px 10px}.pk .sw2{grid-template-columns:repeat(auto-fill,minmax(32px,1fr))}.pk .dot2{min-height:32px}
+.wk{position:absolute;right:12px;bottom:12px;z-index:4;display:grid;grid-template-columns:repeat(3,48px);gap:6px}.wk button{height:48px;border-radius:12px;border:0;background:rgba(12,24,42,.8);color:#fff;font-size:20px;cursor:pointer}.wk .x{grid-column:span 3;font:600 13px Inter;background:var(--gold);color:var(--navy)}
+.genie{background:linear-gradient(135deg,rgba(245,163,58,.16),rgba(255,255,255,.04));border:1px solid rgba(245,163,58,.45);border-radius:20px;padding:18px;margin-top:22px;display:grid;gap:12px}
+.genie .row{display:flex;flex-wrap:wrap;gap:10px}.genie input,.genie select{flex:1 1 260px;min-height:50px;background:#0f1e33;color:#fff;border:1.5px solid rgba(255,255,255,.25)}.genie select{flex:0 1 200px}
+.gx{display:flex;flex-wrap:wrap;gap:6px}.gx button{background:none;border:1px dashed rgba(255,255,255,.35);color:#dfe6f0;border-radius:99px;padding:6px 12px;font:500 13px Inter;cursor:pointer;min-height:36px}
+.gout{font-size:14.5px;line-height:1.6;display:none}.gout.show{display:block}.gout li{margin-bottom:2px}
+.tiers{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}.tiers button{flex:1 1 120px;min-height:44px;border-radius:12px;border:1.5px solid rgba(245,163,58,.5);background:none;color:#fff;font:600 14px Inter;cursor:pointer}.tiers button b{display:block;font-size:12px;opacity:.7;font-weight:500}
+.brk{flex-basis:100%;font-size:13.5px}.brk summary{cursor:pointer;color:var(--gold)}.brk div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(255,255,255,.12);padding:4px 0}
 input[type=range]{width:100%;accent-color:var(--gold);height:30px}
 .share{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:980px){.bgrid{grid-template-columns:1fr}.stage{position:static}}
@@ -146,16 +159,20 @@ input[type=range]{width:100%;accent-color:var(--gold);height:30px}
  <span class="tag" data-fr="Concepteur de cuisine HomeKitchen">HomeKitchen Kitchen Builder</span>
  <h2 data-fr="Concevez votre cuisine. Voyez-la en direct.">Build your kitchen. Watch it come alive.</h2>
  <p class="lead" style="color:#c7cfdc" data-fr="Chaque choix redessine votre cuisine et met le prix à jour. Envoyez votre design pour recevoir votre soumission et votre design 3D gratuit.">Every choice redraws your kitchen and updates the price. Send your design to get your exact quote and free 3D design.</p>
+ <div class="genie"><b style="font:700 20px Fraunces">✨ Design Genie</b>
+  <div class="row"><input id="gq" placeholder="Describe your dream kitchen… e.g. warm modern island kitchen for a family of 5" aria-label="Describe your dream kitchen"><select id="gb" aria-label="Budget"><option value="0">Any budget</option><option value="20000">Under $20k</option><option value="30000">Under $30k</option><option value="45000">Under $45k</option><option value="65000">Under $65k</option><option value="100000">Under $100k</option></select><button class="btn g" type="button" id="gbtn" data-fr="Créer mon design ✨">Design it for me ✨</button></div>
+  <div class="gx"><button type="button" data-gx="modern two-tone island kitchen, smart tech, for a family with kids">Modern family island</button><button type="button" data-gx="warm natural wood cozy kitchen, healthy herbs">Warm & natural</button><button type="button" data-gx="luxury black marble fluted chef kitchen">Black luxury chef</button><button type="button" data-gx="small bright white condo kitchen">Bright condo</button><button type="button" data-gx="sage green farmhouse island">Sage farmhouse</button></div>
+  <div class="gout" id="gout"></div></div>
  <div class="bgrid">
   <div class="stage">
-   <div class="vt"><button class="vb on" data-vw="3d">🧊 3D</button><button class="vb" data-vw="2d" data-fr="📐 Plan technique">📐 Drawing</button><span style="flex:1"></span><button class="vb" data-cam="corner" title="Corner view">↗</button><button class="vb" data-cam="front" data-fr="Face">Front</button><button class="vb" data-cam="top" data-fr="Dessus">Top</button><button class="vb" id="opn" data-fr="🚪 Ouvrir">🚪 Open</button><button class="vb" id="nt">🌙</button><button class="vb" id="snap" data-fr="📸 Photo">📸 Photo</button></div>
-   <div class="canvas k3" id="k3d" aria-label="Interactive 3D view of your kitchen"><div class="hint" data-fr="Glissez pour tourner · pincez pour zoomer">Drag to rotate · pinch/scroll to zoom</div><div class="load" id="k3l">Loading 3D…</div></div>
+   <div class="vt"><button class="vb on" data-vw="3d">🧊 3D</button><button class="vb" data-vw="2d" data-fr="📐 Plan technique">📐 Drawing</button><span style="flex:1"></span><button class="vb" data-cam="corner" title="Corner view">↗</button><button class="vb" data-cam="front" data-fr="Face">Front</button><button class="vb" data-cam="top" data-fr="Dessus">Top</button><button class="vb" id="opn" data-fr="🚪 Ouvrir">🚪 Open</button><button class="vb" id="wlk" data-fr="🚶 Entrer">🚶 Walk in</button><button class="vb" id="nt" title="Time of day">☀️ Day</button><button class="vb" id="snap" data-fr="📸 Photo">📸 Photo</button></div>
+   <div class="canvas k3" id="k3d" aria-label="Interactive 3D view of your kitchen"><div class="hint">Drag to rotate · tap any part to customize it</div><div class="load" id="k3l">Loading 3D…</div><div class="pk" id="pick" hidden></div><div class="wk" id="wk" hidden><span></span><button data-mv="f" aria-label="Forward">▲</button><span></span><button data-mv="l" aria-label="Left">◀</button><button data-mv="b" aria-label="Back">▼</button><button data-mv="r" aria-label="Right">▶</button><button class="x" id="wkx">Exit walk</button></div></div>
    <div class="canvas" id="elev" aria-label="Live drawing of your kitchen" hidden></div>
    <div class="below">
     <div class="photo"><img id="ph" src="navy.jpg" alt="Real kitchen in the chosen style"><span id="phl">Inspiration: Midnight Navy</span></div>
     <div class="plan"><svg id="plan" viewBox="0 0 300 220"></svg><small id="plt">Plan view</small></div>
    </div>
-   <div class="price"><div><div style="font-size:13px;opacity:.75" data-fr="Estimation (installé)">Estimated, installed</div><div class="big" id="pr">$0</div></div><div><s id="pro"></s><br><span class="save" id="sv"></span></div><small data-fr="Estimation indicative pour Ottawa–Gatineau, taxes en sus. Prix final après la mesure gratuite à domicile.">Indicative estimate for Ottawa–Gatineau, taxes extra. Final price after the free in-home measure.</small></div>
+   <div class="price"><div><div style="font-size:13px;opacity:.75" data-fr="Estimation (installé)">Estimated, installed</div><div class="big" id="pr">$0</div></div><div><s id="pro"></s><br><span class="save" id="sv"></span></div><div class="tiers"><button type="button" data-tier="smart">💡 Smart value<b data-fr="meilleur prix">best price</b></button><button type="button" data-tier="signature">⭐ Signature<b data-fr="le plus populaire">most popular</b></button><button type="button" data-tier="luxe">💎 Luxe<b data-fr="tout inclus">everything</b></button></div><details class="brk"><summary data-fr="Voir le détail du prix">See price breakdown</summary><div id="brk"></div></details><small data-fr="Estimation indicative pour Ottawa–Gatineau, taxes en sus. Prix final après la mesure gratuite à domicile.">Indicative estimate for Ottawa–Gatineau, taxes extra. Final price after the free in-home measure.</small></div>
   </div>
   <div class="panel" id="panel"></div>
  </div>
@@ -344,6 +361,35 @@ td.y{color:#1c7a45;font-weight:600}td.n{color:#a33}
 </div></section>
 
 <style>
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;margin-top:26px}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--gold)}.tl li{position:relative;padding:0 0 22px 24px}.tl li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px var(--cream)}.tl b{font:700 19px Fraunces;display:block}.tl span{color:var(--mut);font-size:15px}.tl em{font-style:normal;font:700 12px Inter;color:#b46a12}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.pc h3{font-size:18px;margin-bottom:4px}.pc p{margin:0;color:var(--mut);font-size:14.5px}
+@media(max-width:900px){.svc{grid-template-columns:1fr}}@media(max-width:520px){.pr{grid-template-columns:1fr}}
+</style>
+<section class="band" id="service"><div class="wrap">
+ <span class="tag" data-fr="Service & valeur">Service & value</span>
+ <h2 data-fr="Du premier clic à la première recette">From first click to first recipe</h2>
+ <div class="svc">
+  <ol class="tl">
+   <li><em data-fr="AUJOURD'HUI">TODAY</em><b data-fr="Concevez en 3D">Design it in 3D</b><span data-fr="Votre design et votre budget nous arrivent en un clic.">Your design and budget reach us in one tap.</span></li>
+   <li><em data-fr="SOUS 48 H">WITHIN 48 H</em><b data-fr="Appel + mesure gratuite">Call + free in-home measure</b><span data-fr="On mesure, on écoute, on valide les détails.">We measure, listen and confirm every detail.</span></li>
+   <li><em data-fr="SEMAINE 1">WEEK 1</em><b data-fr="Design 3D + prix écrit">3D design + written price</b><span data-fr="Un prix clair et détaillé, sans surprise.">A clear, itemized price — no surprises.</span></li>
+   <li><em data-fr="SEMAINES 3–6">WEEKS 3–6</em><b data-fr="Fabrication">Cabinets made</b><span data-fr="Vous recevez des mises à jour par texto.">You get progress updates by text.</span></li>
+   <li><em data-fr="1–3 SEMAINES">1–3 WEEKS</em><b data-fr="Installation propre">Clean installation</b><span data-fr="Chantier protégé et nettoyé chaque jour.">Protected, cleaned-up job site every day.</span></li>
+   <li><em data-fr="APRÈS">AFTER</em><b data-fr="Garantie écrite">Written warranty</b><span data-fr="On reste disponible après la fin du projet.">We stay reachable after the job is done.</span></li>
+  </ol>
+  <div class="pr">
+   <div class="pc"><h3 data-fr="💰 Prix transparent">💰 Transparent price</h3><p data-fr="Votre prix se calcule en direct pendant que vous concevez.">Your price updates live as you design — see exactly where the money goes.</p></div>
+   <div class="pc"><h3 data-fr="🎯 Trois niveaux">🎯 Three value levels</h3><p data-fr="Smart, Signature ou Luxe : choisissez votre équilibre.">Smart value, Signature or Luxe — pick your balance of price and features.</p></div>
+   <div class="pc"><h3 data-fr="🗣️ Bilingue">🗣️ Bilingual</h3><p data-fr="Service complet en français et en anglais.">Full service in English and French, Ottawa & Gatineau.</p></div>
+   <div class="pc"><h3 data-fr="🧱 Matériaux honnêtes">🧱 Honest materials</h3><p data-fr="Caissons en contreplaqué 3/4 po, quincaillerie à fermeture douce.">3/4" plywood boxes, soft-close hardware, real wood options.</p></div>
+   <div class="pc"><h3 data-fr="📱 Un seul contact">📱 One contact</h3><p data-fr="Une personne pour tout votre projet, par texto ou WhatsApp.">One person for your whole project, by text or WhatsApp.</p></div>
+   <div class="pc"><h3 data-fr="🎄 Offre de Noël">🎄 Christmas offer</h3><p data-fr="Jusqu'à 15 % + design 3D gratuit jusqu'au 31 janvier.">Up to 15% off + free 3D design until Jan 31.</p></div>
+  </div>
+ </div>
+</div></section>
+
+<style>
 #quote{background:var(--navy);color:#fff}
 .qg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:start}
 .sum{background:var(--navy2);border-radius:18px;padding:18px;font-size:14.5px;border:1px solid rgba(245,163,58,.35)}
@@ -419,6 +465,9 @@ const MAT=[{id:'mdf',n:'Painted MDF shaker',fr:'MDF peint shaker',f:1,paint:1,j:
 const COL=[{n:'Midnight Navy',fr:'Marine minuit',c:'#1f2d4a'},{n:'Arctic White',fr:'Blanc arctique',c:'#f1f2ef'},{n:'Sage',fr:'Sauge',c:'#9aaa8e'},{n:'Matte Black',fr:'Noir mat',c:'#222326'},{n:'Terracotta',fr:'Terracotta',c:'#b5654a'},{n:'Cream',fr:'Crème',c:'#ece2cc'},{n:'Emerald',fr:'Émeraude',c:'#1e4d3d'},{n:'Graphite',fr:'Graphite',c:'#4b4e54'},{n:'Dove Grey',fr:'Gris colombe',c:'#b9b8b3'}];
 const TOP=[{id:'qz',n:'Calacatta quartz',fr:'Quartz Calacatta',c:'#f4f2ee',v:'#b9b1a3',p:95},{id:'mb',n:'Carrara marble',fr:'Marbre Carrara',c:'#eceae6',v:'#9ea2a8',p:120},{id:'gr',n:'Black granite',fr:'Granit noir',c:'#1d1e21',v:'#4a4b50',p:80},{id:'bb',n:'Walnut butcher block',fr:'Bloc boucher noyer',c:'#7a4f33',v:'#4b2c18',p:75,w:1},{id:'po',n:'Concrete-look porcelain',fr:'Porcelaine effet béton',c:'#a9a8a3',v:'#8d8c88',p:110},{id:'ss',n:'Soapstone',fr:'Stéatite',c:'#4a514f',v:'#6d7673',p:130},{id:'ds',n:'Sintered stone (ultra-compact)',fr:'Pierre frittée',c:'#d8d6d1',v:'#b9b6ae',p:140},{id:'tz',n:'Terrazzo',fr:'Terrazzo',c:'#efe9df',v:'#b9a993',p:115}];
 const DOOR=[{id:'shaker',n:'Shaker',fr:'Shaker',f:1,d:'Timeless 5-piece frame door.',dfr:'Porte classique à cadre.'},{id:'slab',n:'Slab / flat',fr:'Plate',f:.95,d:'Seamless flat fronts — modern and minimal.',dfr:'Façades plates — moderne et minimal.'},{id:'fluted',n:'Fluted / reeded',fr:'Cannelée',f:1.28,d:'Vertical reeded grooves — the 2026 designer look.',dfr:'Rainures verticales — le look designer 2026.'},{id:'glass',n:'Glass uppers + LED',fr:'Vitrées + DEL',f:1.12,d:'Glass-front uppers with lit shelves inside.',dfr:'Hauts vitrés avec tablettes éclairées.'}];
+const TREND=[{n:'Mocha Mousse',c:'#8a6a55'},{n:'Deep Teal',c:'#1f4f55'},{n:'Butter Yellow',c:'#e9d48a'},{n:'Burgundy',c:'#5e1f2a'},{n:'Olive Grove',c:'#6b6b3a'},{n:'Desert Clay',c:'#b98b6e'},{n:'Ink Blue',c:'#1c2541'},{n:'Greige',c:'#b8aea0'},{n:'Forest',c:'#2e4a3a'},{n:'Plaster Pink',c:'#d9b8a8'},{n:'Charcoal',c:'#333438'},{n:'Sky Grey',c:'#9fb0bd'}];
+const WALLS=['#f2ede5','#ffffff','#e8e1d4','#d9d4cc','#c9d3cf','#efe0d0','#2b3a4a','#3d3a36'];
+const FLOORS=[{id:'oak',n:'Light oak plank',fr:'Planche chêne clair'},{id:'walnut',n:'Walnut plank',fr:'Planche noyer'},{id:'tile',n:'Large porcelain tile',fr:'Grande tuile porcelaine'},{id:'concrete',n:'Polished concrete',fr:'Béton poli'}];
 const NG=[{id:'lift',n:'Lift-up uppers',fr:'Hauts relevables',p:1400,d:'Upper doors glide up and stay open — no more head bumps.',dfr:'Les portes du haut se relèvent et restent ouvertes.'},
  {id:'garage',n:'Appliance garage',fr:'Garage à électros',p:1800,d:'Coffee machine & toaster hide behind a lift-up door with LED.',dfr:'Café et grille-pain cachés derrière une porte relevable éclairée.'},
  {id:'pantry',n:'Lit walk-in pantry column',fr:'Colonne garde-manger éclairée',p:3200,d:'Floor-to-ceiling pantry, oak shelves, auto LED when opened.',dfr:'Garde-manger pleine hauteur, tablettes chêne, DEL automatiques.'},
@@ -450,13 +499,13 @@ const STY=[{n:'Midnight Navy',fr:'Marine minuit',img:'navy',s:{mat:'mdf',col:0,t
  {n:'Graphite Urban',fr:'Graphite urbain',img:'graphite',s:{mat:'fen',col:7,top:'po',hw:'bk',bs:'sl'},d:'Charcoal fronts, concrete-look tops.',dfr:'Façades charbon, comptoirs effet béton.'},
  {n:'Scandinavian Oak',fr:'Chêne scandinave',img:'oak',s:{mat:'oak',col:1,top:'qz',hw:'bk',bs:'zl'},d:'Light oak, soft white, calm and natural.',dfr:'Chêne clair, blanc doux, naturel.'}];
 
-const S={lay:'LI',len:18,mat:'mdf',col:0,top:'qz',hw:'br',bs:'zl',tech:['chef','glow','hub'],app:'smart',sty:0,door:'shaker',ng:['garage','shelves'],isl:['wf']};
+const S={lay:'LI',len:18,mat:'mdf',col:0,top:'qz',hw:'br',bs:'zl',tech:['chef','glow','hub'],app:'smart',sty:0,door:'shaker',ng:['garage','shelves'],isl:['wf'],up:'',lo:'',il:'',wall:'#f2ede5',floor:'oak',cust:'',zone:'all'};
 try{const q=new URLSearchParams(location.search).get('d');S.ng=S.ng||[];S.isl=S.isl||[];if(q)Object.assign(S,JSON.parse(atob(q)));else{const l=localStorage.getItem('hkd');if(l)Object.assign(S,JSON.parse(l))}}catch(e){}
 const F=(a,id)=>a.find(x=>x.id===id)||a[0];
 
 function price(){const L=F(LAY,S.lay),M=F(MAT,S.mat),T=F(TOP,S.top),B=F(BS,S.bs),A=F(APP,S.app);
  const D=F(DOOR,S.door||'shaker');const lf=S.len*L.m, cab=lf*520*M.f*D.f, top=(lf*2.1+(S.lay==='LI'?24:0))*T.p, bs=lf*1.6*B.p, ins=3200+lf*140, hw=S.hw==='no'?lf*35:lf*18;
- const tech=S.tech.reduce((s,id)=>s+F(TECH,id).p,0)+(S.ng||[]).reduce((s,id)=>s+F(NG,id).p,0)+(S.lay==='LI'?(S.isl||[]).reduce((s,id)=>s+F(ISL,id).p,0):0);const tot=cab+top+bs+ins+hw+tech+A.p;const pct=tot>25000?.15:.10;return{lo:tot*.92,hi:tot*1.1,tot,pct}}
+ const tech=S.tech.reduce((s,id)=>s+F(TECH,id).p,0)+(S.ng||[]).reduce((s,id)=>s+F(NG,id).p,0)+(S.lay==='LI'?(S.isl||[]).reduce((s,id)=>s+F(ISL,id).p,0):0);const tot=cab+top+bs+ins+hw+tech+A.p;const pct=tot>25000?.15:.10;return{lo:tot*.92,hi:tot*1.1,tot,pct,parts:[['Cabinets & doors','Armoires et portes',cab+hw],['Countertops','Comptoirs',top],['Backsplash','Dosseret',bs],['Installation & removal','Installation et retrait',ins],['Smart tech & next-gen','Techno et nouvelle gén.',tech],['Appliances','Électros',A.p]]}}
 
 function grain(id,c,g,sx=.012,sy=.32){return`<filter id="${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="${sx} ${sy}" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>`}
 function elev(){const M=F(MAT,S.mat),T=F(TOP,S.top),H=F(HW,S.hw),B=F(BS,S.bs);const wood=!M.paint;const cc=wood?M.c:COL[S.col].c;const has=id=>S.tech.includes(id);
@@ -520,7 +569,11 @@ function panel(){const M=F(MAT,S.mat);
  <div class="grp"><h3>1 · ${t('Layout','Disposition')}</h3><div class="chips">${chips(LAY,'lay')}</div></div>
  <div class="grp"><h3>2 · ${t('Size','Taille')}<small>${S.len} ${t('linear ft of cabinets','pi linéaires d’armoires')}</small></h3><input type="range" id="len" min="8" max="30" value="${S.len}" aria-label="Cabinet length"></div>
  <div class="grp"><h3>3 · ${t('Cabinet material','Matériau des armoires')}<small>${M.j?'Janka '+M.j:''}</small></h3><div class="chips">${chips(MAT,'mat',null,o=>o.c?`<i style="background:${o.c}"></i>`:'')}</div><p style="margin:10px 0 0;font-size:13.5px;opacity:.75">${esc(t(M.d,M.dfr))}</p></div>
- ${M.paint?`<div class="grp"><h3>4 · ${t('Colour','Couleur')}</h3><div class="chips">${COL.map((o,i)=>`<button class="chip${S.col===i?' on':''}" data-k="col" data-v="${i}"><i style="background:${o.c}"></i>${esc(t(o.n,o.fr))}</button>`).join('')}</div></div>`:''}
+ <div class="grp studio"><h3>🎨 ${t('Colour Studio','Studio couleur')}<small>${t('two-tone ready','bicolore')}</small></h3>
+  <div class="zones">${[['all',t('Whole kitchen','Toute la cuisine')],['up',t('Uppers','Hauts')],['lo',t('Lowers','Bas')],['il',t('Island','Îlot')],['wall',t('Walls','Murs')]].map(([z,l])=>`<button class="zb${S.zone===z?' on':''}" data-zone="${z}">${l}</button>`).join('')}</div>
+  <div class="sw2">${(S.zone==='wall'?WALLS.map(c=>({c,n:c})):COL.map(o=>({c:o.c,n:t(o.n,o.fr)})).concat(TREND)).map(o=>`<button class="dot2" data-k="zc" data-v="${o.c}" title="${esc(o.n)}" aria-label="${esc(o.n)}" style="background:${o.c}"></button>`).join('')}<label class="dot2 cus" title="${t('Any colour','N’importe quelle couleur')}">+<input type="color" id="cc" value="#1f2d4a"></label></div>
+  <p class="zn">${t('Trending 2026: Mocha Mousse, Deep Teal, Butter Yellow… Tip: tap any part of the 3D kitchen to change it.','Tendances 2026 : moka, sarcelle, jaune beurre… Astuce : touchez une partie de la cuisine 3D pour la changer.')}</p></div>
+ <div class="grp"><h3>${t('Floor','Plancher')}</h3><div class="chips">${chips(FLOORS,'floor')}</div></div>
  <div class="grp"><h3>${t('Door style','Style de porte')}<small>${esc(t(F(DOOR,S.door).d,F(DOOR,S.door).dfr))}</small></h3><div class="chips">${chips(DOOR,'door')}</div></div>
  <div class="grp tech"><h3>✨ ${t('Next-gen cabinets','Armoires nouvelle génération')}<small>${(S.ng||[]).length}</small></h3><div class="chips">${NG.map(o=>`<button class="chip${(S.ng||[]).includes(o.id)?' on':''}" data-k="ng" data-v="${o.id}"><span>${(S.ng||[]).includes(o.id)?'✓ ':'+ '}${esc(t(o.n,o.fr))}</span><em>+${fmt(o.p)}</em></button>`).join('')}</div></div>
  ${S.lay==='LI'?`<div class="grp tech"><h3>${t('Island','Îlot')}</h3><div class="chips">${ISL.map(o=>`<button class="chip${(S.isl||[]).includes(o.id)?' on':''}" data-k="isl" data-v="${o.id}"><span>${(S.isl||[]).includes(o.id)?'✓ ':'+ '}${esc(t(o.n,o.fr))}</span><em>+${fmt(o.p)}</em></button>`).join('')}</div></div>`:''}
@@ -540,20 +593,59 @@ function link(){return location.origin+location.pathname+'?d='+btoa(JSON.stringi
 function copyLink(e){const b=e.currentTarget;navigator.clipboard.writeText(link()).then(()=>{b.textContent=t('Link copied ✓','Lien copié ✓')}).catch(()=>{b.textContent=link()})}
 
 const TK={qz:'quartz',mb:'marble',gr:'granite',bb:'wood',po:'concrete',ss:'soap',ds:'sinter',tz:'terrazzo'};
-function spec3(){const M=F(MAT,S.mat),T=F(TOP,S.top);return{lay:S.lay,len:S.len,paint:!!M.paint,color:COL[S.col].c,gloss:!!M.gl,matte:S.mat==='fen',wc:M.c,wg:M.g,topKind:TK[T.id],tc:T.c,tv:T.v,hw:F(HW,S.hw).c,bs:S.bs,tech:S.tech.slice(),app:S.app,door:S.door||'shaker',ng:(S.ng||[]).slice(),isl:(S.isl||[]).slice()}}
+function spec3(){const M=F(MAT,S.mat),T=F(TOP,S.top);return{lay:S.lay,len:S.len,paint:!!M.paint,color:S.cust||COL[S.col].c,gloss:!!M.gl,matte:S.mat==='fen',wc:M.c,wg:M.g,topKind:TK[T.id],tc:T.c,tv:T.v,hw:F(HW,S.hw).c,bs:S.bs,tech:S.tech.slice(),app:S.app,up:S.up||'',lo:S.lo||'',il:S.il||'',wall:S.wall||'#f2ede5',floor:S.floor||'oak',door:S.door||'shaker',ng:(S.ng||[]).slice(),isl:(S.isl||[]).slice()}}
 let r3t=0,k3ok=false;function r3d(){if(!k3ok)return;clearTimeout(r3t);r3t=setTimeout(()=>HK3D.render(spec3()),60)}
-function upd(redrawPanel=true){const p=price();$('#pr').textContent=fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct));$('#pro').textContent=fmt(p.lo)+' – '+fmt(p.hi);$('#sv').textContent=t('Christmas Sale','Vente de Noël')+' −'+p.pct*100+'%';
+function upd(redrawPanel=true){const p=price();$('#brk').innerHTML=p.parts.map(([a,b,v])=>`<div><span>${esc(t(a,b))}</span><b>${fmt(v)}</b></div>`).join('')+`<div><span>${t('Christmas Sale','Vente de Noël')} −${p.pct*100}%</span><b>−${fmt(p.tot*p.pct)}</b></div>`;$('#pr').textContent=fmt(p.lo*(1-p.pct))+' – '+fmt(p.hi*(1-p.pct));$('#pro').textContent=fmt(p.lo)+' – '+fmt(p.hi);$('#sv').textContent=t('Christmas Sale','Vente de Noël')+' −'+p.pct*100+'%';
  elev();plan();if(redrawPanel)panel();r3d();const sty=STY.find(x=>x.s.col===S.col&&x.s.mat===S.mat)||STY.find(x=>x.s.mat===S.mat)||STY[S.sty]||STY[0];$('#ph').src=''+sty.img+'.jpg';$('#phl').textContent=t('Inspiration: ','Inspiration : ')+t(sty.n,sty.fr);
  $('#sum').innerHTML='<dl>'+summary().map(r=>`<dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd>`).join('')+'</dl>';try{localStorage.setItem('hkd',JSON.stringify(S))}catch(e){}
  const msg=t('Hi HomeKitchen! Here is my kitchen design:','Bonjour HomeKitchen! Voici mon design de cuisine :')+'\n'+specText()+'\n'+link();$('#wa').href='https://wa.me/18199793999?text='+encodeURIComponent(msg);$('#em').href='mailto:info@homekitchen.ca?subject='+encodeURIComponent('My kitchen design')+'&body='+encodeURIComponent(msg)}
 
-document.addEventListener('click',e=>{const b=e.target.closest('.chip[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;if(k==='tech'||k==='ng'||k==='isl'){const a=S[k]||[];S[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else S[k]=k==='col'?+v:v;upd();return}
+function applyColor(hex,zone){zone=zone||S.zone;if(zone==='wall'){S.wall=hex}else if(zone==='all'){S.cust=hex;S.up='';S.lo='';S.il='';if(!F(MAT,S.mat).paint)S.mat='mdf'}else S[zone]=hex;upd()}
+document.addEventListener('input',e=>{if(e.target.id==='cc')applyColor(e.target.value)});
+document.addEventListener('click',e=>{const zb=e.target.closest('[data-zone]');if(zb){S.zone=zb.dataset.zone;panel();return}
+ const zc=e.target.closest('[data-k="zc"]');if(zc){applyColor(zc.dataset.v,zc.dataset.z);if(zc.closest('#pick'))showPick(curPick);return}
+ const tier=e.target.closest('[data-tier]');if(tier){applyTier(tier.dataset.tier);return}
+ const gx=e.target.closest('[data-gx]');if(gx){$('#gq').value=gx.dataset.gx;genie();return}
+ const b=e.target.closest('.chip[data-k]');if(b){const k=b.dataset.k,v=b.dataset.v;if(k==='tech'||k==='ng'||k==='isl'){const a=S[k]||[];S[k]=a.includes(v)?a.filter(x=>x!==v):[...a,v]}else S[k]=k==='col'?+v:v;if(k==='col')S.cust='';upd();if(b.closest('#pick'))showPick(curPick);return}
  const sb=e.target.closest('[data-style]');if(sb){loadStyle(+sb.dataset.style);if(!sb.closest('.mini'))$('#builder').scrollIntoView();}
  const cb=e.target.closest('[data-concept]');if(cb){loadConcept(+cb.dataset.concept);return}
  const nb=e.target.closest('[data-addng]');if(nb){const id=nb.dataset.addng;S.ng=S.ng||[];if(!S.ng.includes(id))S.ng.push(id);upd();nb.textContent=t('Added ✓','Ajouté ✓');return}
  const tb=e.target.closest('[data-addtech]');if(tb){const id=tb.dataset.addtech;if(!S.tech.includes(id))S.tech.push(id);upd();tb.textContent=t('Added ✓','Ajouté ✓');}});
 function loadStyle(i){Object.assign(S,STY[i].s,{sty:i});if(STY[i].x)Object.assign(S,JSON.parse(JSON.stringify(STY[i].x)));upd();$$('.mini button').forEach((b,j)=>b.classList.toggle('on',j===i))}
 
+let curPick=null,pickXY=[20,20];
+const PN={upper:['Upper cabinets','Armoires du haut'],lower:['Lower cabinets','Armoires du bas'],island:['Island','Îlot'],counter:['Countertop','Comptoir'],backsplash:['Backsplash','Dosseret'],hardware:['Handles','Poignées'],floor:['Floor','Plancher'],wall:['Walls','Murs'],hood:['Range hood','Hotte'],fridge:['Fridge','Frigo']};
+function showPick(part,x,y){const el=$('#pick');if(!part){el.hidden=true;return}if(x!=null)pickXY=[x,y];const zone={upper:'up',lower:'lo',island:'il',hood:'up',wall:'wall'}[part];let h=`<h4>${esc(t(...(PN[part]||[part,part])))}<button type="button" aria-label="Close" onclick="this.closest('.pk').hidden=true">×</button></h4>`;
+ if(zone){const cols=zone==='wall'?WALLS.map(c=>({c,n:c})):COL.map(o=>({c:o.c,n:t(o.n,o.fr)})).concat(TREND);h+=`<div class="sw2">${cols.map(o=>`<button class="dot2" data-k="zc" data-z="${zone}" data-v="${o.c}" title="${esc(o.n)}" style="background:${o.c}"></button>`).join('')}</div>`;
+  if(zone!=='wall'){h+=`<p class="zn">${t('Door style','Style de porte')}</p><div class="chips">${chips(DOOR,'door')}</div><p class="zn">${t('Or natural wood (whole kitchen)','Ou bois naturel (toute la cuisine)')}</p><div class="chips">${chips(MAT.filter(m=>!m.paint),'mat',null,o=>`<i style="background:${o.c}"></i>`)}</div>`}}
+ else if(part==='counter')h+=`<div class="chips">${chips(TOP,'top',null,o=>`<i style="background:linear-gradient(135deg,${o.c} 55%,${o.v})"></i>`)}</div>`;
+ else if(part==='backsplash')h+=`<div class="chips">${chips(BS,'bs')}</div>`;
+ else if(part==='hardware')h+=`<div class="chips">${chips(HW,'hw',null,o=>`<i style="background:${o.c||'transparent'}"></i>`)}</div>`;
+ else if(part==='floor')h+=`<div class="chips">${chips(FLOORS,'floor')}</div>`;
+ else if(part==='fridge')h+=`<div class="chips">${chips(APP,'app')}</div>`;
+ el.innerHTML=h;el.hidden=false;const box=$('#k3d').getBoundingClientRect();const w=Math.min(330,box.width*.92);el.style.left=Math.max(8,Math.min(box.width-w-8,pickXY[0]-w/2))+'px';el.style.top=Math.max(8,Math.min(box.height*.35,pickXY[1]-40))+'px'}
+const TIERS={smart:{mat:'mdf',door:'slab',top:'qz',bs:'sb',hw:'bk',app:'keep',ng:[],isl:[],tech:['glow']},signature:{mat:'mdf',door:'shaker',top:'qz',bs:'zl',hw:'br',app:'smart',ng:['garage','shelves'],isl:['wf'],tech:['chef','glow','hub']},luxe:{mat:'wal',door:'fluted',top:'ds',bs:'sl',hw:'br',app:'pro',ng:['lift','pantry','garage','waste'],isl:['wf','cook'],tech:['chef','glow','hub','air','tap','pan','leak']}};
+function applyTier(k){Object.assign(S,JSON.parse(JSON.stringify(TIERS[k])));upd()}
+function genie(){const q=($('#gq').value||'').toLowerCase(),bud=+$('#gb').value||0,o=$('#gout');const why=[];const has=(...w)=>w.some(x=>q.includes(x));
+ const D={lay:'L',len:16,mat:'mdf',col:0,cust:'',top:'qz',hw:'br',bs:'zl',door:'shaker',app:'smart',ng:['garage'],isl:[],tech:['chef','glow'],up:'',lo:'',il:''};
+ if(has('island','entertain','host','party','îlot'))D.lay='LI',why.push(t('Island layout for hosting and family seating','Îlot pour recevoir et s’asseoir en famille'));else if(has('small','condo','apartment','petit'))D.lay='I',D.len=11,why.push(t('Compact straight-wall layout for condo spaces','Mur droit compact pour condo'));else if(has('big','large','u-shape','u shape','grand'))D.lay='U',D.len=22,why.push(t('U-shape for maximum storage','En U pour un maximum de rangement'));
+ if(has('modern','minimal','clean','moderne'))D.door='slab',D.hw='no',D.mat='fen',D.cust='#efefec',D.top='ds',D.bs='sl',why.push(t('Handleless slab fronts in anti-fingerprint matte for a clean modern look','Façades plates sans poignée, fini mat anti-traces'));
+ if(has('warm','wood','natural','cozy','bois','chaleur'))D.mat=has('dark','walnut','noyer')?'wal':'oak',D.cust='',why.push(t('Natural wood fronts for warmth','Bois naturel pour la chaleur'));
+ if(has('black','dark','noir','moody'))D.cust='#222326',D.top='mb',D.hw='br',why.push(t('Matte black with marble and brass for drama','Noir mat, marbre et laiton'));
+ if(has('white','bright','light','blanc','lumineux'))D.cust='#f1f2ef',why.push(t('Bright white to make the room feel bigger','Blanc lumineux pour agrandir la pièce'));
+ if(has('green','sage','vert'))D.cust='#9aaa8e',why.push(t('Sage green — calm and on-trend','Vert sauge — calme et tendance'));if(has('blue','navy','bleu'))D.cust='#1f2d4a',why.push(t('Navy for a timeless, rich look','Marine, intemporel et riche'));if(has('teal'))D.cust='#1f4f55';if(has('emerald','émeraude'))D.cust='#1e4d3d';
+ if(has('fluted','luxury','luxe','premium','high-end'))D.door='fluted',D.ng.push('lift','pantry'),D.app='pro',why.push(t('Fluted doors, lift-up uppers and a lit pantry for a luxury feel','Portes cannelées, hauts relevables et garde-manger éclairé'));
+ if(has('two tone','two-tone','bicolore'))D.up='#f1f2ef',D.lo=D.cust||'#1f2d4a',D.il=D.cust||'#1f2d4a',why.push(t('Two-tone: light uppers, deep lowers & island','Bicolore : hauts clairs, bas et îlot foncés'));
+ if(has('kid','child','family','enfant','famille'))D.tech.push('kid'),D.ng.push('step','waste'),why.push(t('KidLock, a toe-kick step and sensor bins for family life','KidLock, marchepied et poubelles à capteur'));
+ if(has('cook','chef','cuisin'))D.tech.push('air'),D.ng.push('shelves'),D.lay==='LI'&&D.isl.push('cook'),why.push(t('Chef setup: induction, smart hood, open shelves','Coin chef : induction, hotte intelligente, tablettes'));
+ if(has('tech','smart','ai','intelligent'))D.tech.push('hub','pan','tap','leak'),why.push(t('Full HomeKitchen OS: Hey Kitchen screen, PantryCam, TouchFree, LeakStop','HomeKitchen OS complet'));
+ if(has('healthy','herb','wellness','santé'))D.ng.push('herb','uv'),why.push(t('Herb wall with grow light + UV-C drawer','Mur d’herbes + tiroir UV-C'));
+ if(D.lay==='LI'&&!D.isl.includes('wf'))D.isl.push('wf');D.ng=[...new Set(D.ng)];D.tech=[...new Set(D.tech)];
+ Object.assign(S,D);let p=price();
+ if(bud){const steps=[()=>{S.app='keep'},()=>{S.isl=S.isl.filter(x=>x!=='cook')},()=>{S.ng=S.ng.filter(x=>!['pantry','lift'].includes(x))},()=>{if(!F(MAT,S.mat).paint){S.mat='mdf';S.cust=S.cust||'#c9a56f'}},()=>{S.door=S.door==='fluted'?'shaker':S.door},()=>{S.top='qz'},()=>{S.tech=S.tech.filter(x=>['chef','glow','kid'].includes(x))},()=>{S.len=Math.max(10,S.len-3)},()=>{S.lay=S.lay==='LI'?'L':S.lay}];
+  for(const f of steps){p=price();if(p.lo*(1-p.pct)<=bud)break;f()}p=price();why.push(p.lo*(1-p.pct)<=bud?t('Tuned to your budget of ','Ajusté à votre budget de ')+fmt(bud):t('Closest design to your budget — our team will find more savings at the free measure','Design le plus proche de votre budget — on trouvera d’autres économies à la mesure'))}
+ if(!why.length)why.push(t('Our most-loved Signature setup — tweak anything below','Notre configuration Signature préférée'));
+ upd();o.className='gout show';o.innerHTML=`<b>✨ ${t('Your design is ready in 3D','Votre design est prêt en 3D')} — ${$('#pr').textContent}</b><ul>${why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;$('#k3d').scrollIntoView({block:'center'})}
 const CON=[{n:'The Invisible Kitchen',fr:'La cuisine invisible',img:'graphite',d:'Everything hides: handleless slab fronts, appliance garage, pocket pantry, lift-up uppers. When guests arrive, it looks like furniture.',dfr:'Tout se cache : façades plates sans poignée, garage à électros, garde-manger, hauts relevables.',x:{lay:'LI',len:20,mat:'fen',col:7,top:'ds',hw:'no',bs:'sl',door:'slab',ng:['garage','pantry','lift','waste'],isl:['wf'],tech:['chef','glow','hub','air'],app:'pro'}},
  {n:'Chef’s Cook Island',fr:'Îlot du chef',img:'black',d:'Cook facing your family: induction island with a pop-up downdraft, fluted walnut and soapstone.',dfr:'Cuisinez face à la famille : îlot induction avec hotte escamotable, noyer cannelé et stéatite.',x:{lay:'LI',len:18,mat:'wal',col:3,top:'ss',hw:'bk',bs:'sl',door:'fluted',ng:['pantry','shelves'],isl:['cook','wf'],tech:['chef','glow','air','tap'],app:'smart'}},
  {n:'Wellness Kitchen',fr:'Cuisine bien-être',img:'oak',d:'Light oak, glass uppers glowing at night, an herb wall under grow lights and filtered touchless water.',dfr:'Chêne clair, hauts vitrés éclairés, mur d’herbes et eau filtrée sans contact.',x:{lay:'L',len:16,mat:'oak',col:1,top:'qz',hw:'bk',bs:'zl',door:'glass',ng:['herb','shelves','uv'],isl:[],tech:['tap','leak','glow','chef'],app:'smart'}},
@@ -585,6 +677,7 @@ const end=new Date(2027,0,31,23,59,59);function cd(){const ms=Math.max(0,end-new
 cd();setInterval(cd,1000);
 
 // quote form
+$('#gbtn').onclick=genie;$('#gq').addEventListener('keydown',e=>{if(e.key==='Enter')genie()});
 $('#qf').addEventListener('submit',async e=>{e.preventDefault();const n=$('#fn').value.trim(),ph=$('#fp').value.trim();const ok=$('#ok');if(!n||!ph){ok.className='ok show';ok.style.background='#fdecec';ok.style.color='#8a1c1c';ok.textContent=t('Please add your name and phone.','Veuillez indiquer votre nom et téléphone.');return}
  const body={name:n,phone:ph,email:$('#fe').value,city:$('#fc').value,when:$('#ft').value,project:$('#fk').value,notes:$('#fx').value,design:specText(),design_link:link(),promo:'HOLIDAY2026',_subject:'New HomeKitchen lead: '+n+' ('+$('#fc').value+')',_template:'table'};
  const msg=`${t('New kitchen quote request','Nouvelle demande de soumission')}\n${n} · ${ph} · ${body.email}\n${body.city} · ${body.when} · ${body.project}\n${body.notes}\n\n${specText()}\n${link()}`;
@@ -602,7 +695,11 @@ try{if(window.HK3D&&window.THREE){HK3D.init($('#k3d'));k3ok=true;$('#k3l').remov
 $$('[data-vw]').forEach(b=>b.onclick=()=>{$$('[data-vw]').forEach(x=>x.classList.toggle('on',x===b));const d=b.dataset.vw==='2d';$('#elev').hidden=!d;$('#k3d').hidden=d||!k3ok});
 $$('[data-cam]').forEach(b=>b.onclick=()=>{if(k3ok){HK3D.view(b.dataset.cam);$$('[data-vw]')[0].click()}});
 let openOn=false;$('#opn').onclick=()=>{openOn=!openOn;$('#opn').classList.toggle('on',openOn);if(k3ok){$$('[data-vw]')[0].click();HK3D.open(openOn)}};
-let nightOn=false;$('#nt').onclick=()=>{nightOn=!nightOn;$('#nt').classList.toggle('on',nightOn);$('#nt').textContent=nightOn?'☀️':'🌙';if(k3ok)HK3D.night(nightOn)};
+const TODS=[['day','☀️ Day','☀️ Jour'],['evening','🌅 Evening','🌅 Soir'],['night','🌙 Night','🌙 Nuit'],['morning','🌄 Morning','🌄 Matin']];let todi=0;$('#nt').onclick=()=>{todi=(todi+1)%4;$('#nt').textContent=t(TODS[todi][1],TODS[todi][2]);if(k3ok)HK3D.light(TODS[todi][0])};
+const setWalk=v=>{if(!k3ok)return;HK3D.walk(v);$('#wk').hidden=!v;$('#wlk').classList.toggle('on',v);$('.k3 .hint').textContent=v?t('Drag to look around · arrows / WASD to walk · tap anything to change it','Glissez pour regarder · flèches pour marcher · touchez pour changer'):t('Drag to rotate · tap any part to customize it','Glissez pour tourner · touchez une partie pour la modifier')};
+$('#wlk').onclick=()=>{$$('[data-vw]')[0].click();setWalk(!HK3D.isWalk())};$('#wkx').onclick=()=>setWalk(false);
+let mvT=0;$$('[data-mv]').forEach(b=>{const go=()=>{const m=b.dataset.mv;HK3D.move(m==='f'?1:m==='b'?-1:0,m==='r'?1:m==='l'?-1:0)};b.onpointerdown=e=>{e.preventDefault();go();clearInterval(mvT);mvT=setInterval(go,120)};b.onpointerup=b.onpointerleave=()=>clearInterval(mvT)});
+if(k3ok)HK3D.onPick((part,x,y)=>{curPick=part;showPick(part,x,y)});
 $('#snap').onclick=()=>{if(!k3ok)return;const a=document.createElement('a');a.href=HK3D.shot();a.download='my-homekitchen-design.jpg';document.body.appendChild(a);a.click();a.remove()};
 statics();upd();if(FR)lang();
 }
