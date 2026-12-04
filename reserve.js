@@ -42,6 +42,7 @@
   .rv-track{display:flex;gap:4px;margin:16px 0;flex-wrap:wrap}.rv-track div{flex:1;min-width:84px;text-align:center;font-size:11.5px;color:#8a93a5}.rv-track div i{display:block;height:8px;border-radius:9px;background:#eee6da;margin-bottom:6px}.rv-track div.on{color:#0C182A;font-weight:700}.rv-track div.on i{background:#F5A33A}
   .rv-msg{font-size:13.5px;padding:10px 12px;border-radius:10px;margin-top:10px;display:none}.rv-msg.show{display:block}.rv-msg.err{background:#fdecec;color:#8a1c1c}.rv-msg.okk{background:#e6f7ec;color:#16653a}
   .hk-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.hk-cta .rv-b{flex:1;min-width:220px}
+  .rv input[type=checkbox],.rv input[type=radio]{width:18px!important;height:18px;min-width:18px;flex:none;padding:0;margin:2px 0 0}.rv-opt input[type=radio]{display:none}
   @media(max-width:600px){.rv-g{grid-template-columns:1fr}.rv-est{flex-direction:column;align-items:flex-start}}
   `;
   const st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
