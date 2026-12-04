@@ -18,11 +18,13 @@ function box(w,h,d,m,x,y,z,parent=G,cast=true){const me=new T.Mesh(new T.BoxGeom
 
 function init(container){el=container;R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;el.appendChild(R.domElement);
  S=new T.Scene();C=new T.PerspectiveCamera(42,1,.05,60);C.position.set(3.4,2.3,5.2);
- O=new T.OrbitControls(C,R.domElement);O.target.set(1.6,1,0.8);O.enableDamping=true;O.maxPolarAngle=Math.PI/2.05;O.minDistance=1.6;O.maxDistance=9;O.autoRotate=true;O.autoRotateSpeed=.6;
- O.addEventListener('start',()=>{O.autoRotate=false;auto=false});
+ O=new T.OrbitControls(C,R.domElement);O.target.set(1.6,1,0.8);O.enableDamping=true;O.maxPolarAngle=Math.PI/2.1;O.minPolarAngle=.35;O.minDistance=1.8;O.maxDistance=8.5;O.minAzimuthAngle=-1.15;O.maxAzimuthAngle=1.15;O.enablePan=false;
+ O.addEventListener('start',()=>{auto=false});
  const ro=new ResizeObserver(size);ro.observe(el);size();loop()}
 function size(){if(!el)return;const w=el.clientWidth,h=el.clientHeight||w*.62;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
-function loop(){requestAnimationFrame(loop);O.update();R.render(S,C)}
+let t0=performance.now(),base=null;
+function home(){const s=lastSpec,run=Math.max(2.4,(s?s.len:16)*.3048),isl=s&&s.lay==='LI';O.target.set(run/2,.95,isl?1.5:1.1);base={r:Math.max(4.6,run*1.05+2.4),h:2.0};}
+function loop(){requestAnimationFrame(loop);if(auto&&base){const a=.42*Math.sin((performance.now()-t0)/5200);C.position.set(O.target.x+Math.sin(a)*base.r,base.h,O.target.z+Math.cos(a)*base.r)}O.update();R.render(S,C)}
 
 function build(sp){lastSpec=sp;if(G){S.remove(G);G.traverse(o=>{if(o.geometry)o.geometry.dispose()})}G=new T.Group();S.add(G);
  S.background=new T.Color(night?'#0b1220':'#e9e3d8');S.fog=null;
@@ -87,11 +89,11 @@ function build(sp){lastSpec=sp;if(G){S.remove(G);G.traverse(o=>{if(o.geometry)o.
  if(sp.tech.includes('kid')){/* subtle lock indicator */box(.03,.03,.01,mat({color:'#3ddc84',emissive:'#3ddc84',emissiveIntensity:1}),side>0?BD+.3:.3,H0+BH-.05,BD+.025,G,false)}
  // ceiling light at night
  if(night){const cl=new T.PointLight(0xffe6c0,.5,8);cl.position.set(run/2,2.7,1.6);G.add(cl)}
- if(auto){O.target.set(run/2,1,lay==='LI'?1.4:.9)}
+ if(auto||!base)home();
 }
 window.HK3D={init,render:sp=>{if(!R)return;build(sp)},
  night:v=>{night=v;if(lastSpec)build(lastSpec)},
- view:v=>{auto=false;O.autoRotate=false;const s=lastSpec,run=Math.max(2.4,(s?s.len:16)*.3048);const tx=run/2;if(v==='front'){C.position.set(tx,1.6,run*1.15+2.5)}else if(v==='top'){C.position.set(tx,7,2.2)}else{C.position.set(run+1.6,2.3,4.6)}O.target.set(tx,1,1);O.update()},
- spin:v=>{O.autoRotate=v},
+ view:v=>{auto=false;home();const T=O.target,r=base.r;if(v==='front'){C.position.set(T.x,1.55,T.z+r)}else if(v==='top'){C.position.set(T.x,7.2,T.z+1.6)}else{C.position.set(T.x+r*.75,2.2,T.z+r*.7)}O.update()},
+ spin:v=>{auto=v;if(v)home()},
  shot:()=>{R.render(S,C);return R.domElement.toDataURL('image/jpeg',.92)}};
 })();
