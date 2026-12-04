@@ -1,7 +1,7 @@
 /* HomeKitchen 3D v2 — live kitchen renderer (Three.js r128). window.HK3D: init(el), render(spec), open(bool), night(bool), view(name), shot() */
 (function(){
 const T=window.THREE;if(!T)return;
-let PART=null,TOD='day',walk=false,yaw=0,pitch=-.05,keys={},onPick=null,hl=null,R,S,C,O,G,el,night=false,lastSpec=null,auto=true,texCache={},anim=[],openT=0,openTarget=0,base=null,t0=performance.now();
+let MK={},PART=null,TOD='day',walk=false,yaw=0,pitch=-.05,keys={},onPick=null,hl=null,R,S,C,O,G,el,night=false,lastSpec=null,auto=true,texCache={},anim=[],openT=0,openTarget=0,base=null,t0=performance.now();
 const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
 function rnd(seed){let s=seed%2147483647||7;return()=>(s=s*16807%2147483647)/2147483647}
 function noiseFn(seed){const P=new Uint8Array(512),r=rnd(seed);for(let i=0;i<256;i++)P[i]=P[i+256]=Math.floor(r()*256);const f=t=>t*t*(3-2*t);return(X,Y)=>{const xi=Math.floor(X)&255,yi=Math.floor(Y)&255,xf=X-Math.floor(X),yf=Y-Math.floor(Y);const v=(i,j)=>P[P[xi+i]+yi+j]/255,u=f(xf),w=f(yf);return(v(0,0)*(1-u)+v(1,0)*u)*(1-w)+(v(0,1)*(1-u)+v(1,1)*u)*w}}
@@ -59,7 +59,7 @@ function envMap(){const es=new T.Scene();const bg=new T.Mesh(new T.BoxGeometry(2
 
 function init(container){el=container;R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;el.appendChild(R.domElement);
  S=new T.Scene();try{S.environment=envMap()}catch(e){}C=new T.PerspectiveCamera(40,1,.05,60);C.position.set(3.4,2.1,5.2);
- O=new T.OrbitControls(C,R.domElement);O.enableDamping=true;O.maxPolarAngle=Math.PI/2.1;O.minPolarAngle=.3;O.minDistance=1.4;O.maxDistance=8.5;O.minAzimuthAngle=-1.2;O.maxAzimuthAngle=1.2;O.enablePan=false;
+ O=new T.OrbitControls(C,R.domElement);O.enableDamping=true;O.maxPolarAngle=Math.PI/2.1;O.minPolarAngle=.3;O.minDistance=.7;O.maxDistance=8.5;O.minAzimuthAngle=-1.2;O.maxAzimuthAngle=1.2;O.enablePan=false;
  O.addEventListener('start',()=>{auto=false});
  const ro=new ResizeObserver(size);ro.observe(el);size();loop()}
 function size(){if(!el)return;const w=el.clientWidth,h=el.clientHeight||w*.62;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()}
@@ -71,7 +71,7 @@ function loop(){requestAnimationFrame(loop);
  if(auto&&base){const a=.42*Math.sin((performance.now()-t0)/5200);C.position.set(O.target.x+Math.sin(a)*base.r,base.h,O.target.z+Math.cos(a)*base.r)}
  O.update();R.render(S,C)}
 
-function build(sp){lastSpec=sp;const SC=sp.scene||'auto';const TODx=(SC==='dinner'||SC==='party'||SC==='night')?'night':TOD;const K=kel(sp.kelvin||3000);if(G){S.remove(G)}anim=[];G=new T.Group();S.add(G);
+function build(sp){lastSpec=sp;const SC=sp.scene||'auto';const TODx=(SC==='dinner'||SC==='party'||SC==='night')?'night':TOD;const K=kel(sp.kelvin||3000);if(G){S.remove(G)}anim=[];MK={};G=new T.Group();S.add(G);
  night=TODx==='night'||TODx==='evening';const LTb={morning:'#efe2cf',day:'#e9e3d8',evening:'#3a2c33',night:'#0b1220'};S.background=new T.Color(LTb[TODx]||'#e9e3d8').convertSRGBToLinear();R.toneMappingExposure=night?1.12:1.0;
  const has=k=>sp.tech.includes(k),ng=k=>(sp.ng||[]).includes(k),isl=k=>(sp.isl||[]).includes(k);
  const run=Math.max(2.4,sp.len*.3048),lay=sp.lay;const side=lay==='I'||lay==='G'?0:Math.min(3,run*.55);const roomW=run+1.8,roomD=4.4;
@@ -79,7 +79,7 @@ function build(sp){lastSpec=sp;const SC=sp.scene||'auto';const TODx=(SC==='dinne
  G.add(new T.HemisphereLight(LT.h[0],LT.h[1],LT.h[2]));
  const sun=new T.DirectionalLight(LT.s[0],LT.s[1]);sun.position.set(...LT.p);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);const sc=sun.shadow.camera;sc.left=-6;sc.right=6;sc.top=6;sc.bottom=-6;sun.shadow.bias=-.0004;sun.shadow.radius=4;G.add(sun);
  const FL={oak:()=>mat({map:floorTex(),roughness:.5}),walnut:()=>mat({map:floorTex('#7a5236','#3f2716'),roughness:.45}),tile:()=>mat({map:tileFloor(),roughness:.2,envMapIntensity:.8}),concrete:()=>mat({map:stoneTex('#a9a7a2','#8c8a85','concrete'),roughness:.55})};const fl=new T.Mesh(new T.PlaneGeometry(roomW+4,roomD+4),(FL[sp.floor]?FL[sp.floor]():(surfMat(sp.floor,null,roomW+4,roomD+4)||FL.oak())));fl.userData.part='floor';fl.rotation.x=-Math.PI/2;fl.position.set(run/2,0,roomD/2-.5);fl.receiveShadow=true;G.add(fl);
- const wallM=mat({color:sp.wall||'#f2ede5',roughness:.95});const wf=sp.wf||'paint';const wbM=wf==='paint'?wallM:(surfMat(wf,sp.wall,roomW+4,3)||wallM);const wb=new T.Mesh(new T.PlaneGeometry(roomW+4,3),wbM);wb.position.set(run/2,1.5,-.001);wb.receiveShadow=true;wb.userData.part='wall';G.add(wb);
+ const wallM=mat({color:sp.wall||'#f2ede5',roughness:.95});const wf=sp.wf||'paint';const wbM=wf==='paint'?wallM:(surfMat(wf,sp.wall,roomW+4,3)||wallM);const wb=new T.Mesh(new T.PlaneGeometry(roomW+4,3),wbM);wb.position.set(run/2,1.5,-.001);wb.receiveShadow=true;wb.userData.part='wall';G.add(wb);{const m=new T.Object3D();m.position.set(run/2,1.55,0);G.add(m);MK.wall=m;const f=new T.Object3D();f.position.set(run/2,0,1.7);G.add(f);MK.floor=f}
  const wl=new T.Mesh(new T.PlaneGeometry(roomD+4,3),wallM);wl.rotation.y=Math.PI/2;wl.position.set(-.001,1.5,roomD/2-.5);wl.receiveShadow=true;wl.userData.part='wall';G.add(wl);
  {const ce=new T.Mesh(new T.PlaneGeometry(roomW+4,roomD+4),mat({color:'#f7f4ef',roughness:.95}));ce.rotation.x=Math.PI/2;ce.position.set(run/2,2.95,roomD/2-.5);G.add(ce);
  if((sp.lt||[]).includes('pots')){const potOn=SC==='cook'||SC==='dinner'||(SC==='auto'&&night);const n=Math.max(3,Math.round(run/1.1));let sl=0;const pts=[];for(let i=0;i<n;i++)pts.push([run*(i+.5)/n,1.15]);if(lay==='LI')for(let i=0;i<3;i++)pts.push([run*.5-0.9+i*.9,2.35]);pts.forEach(([x,z])=>{const d=new T.Mesh(new T.CircleGeometry(.055,24),mat({color:'#fff',emissive:K,emissiveIntensity:potOn?2.2:.2}));d.rotation.x=Math.PI/2;d.position.set(x,2.945,z);G.add(d);const rim=new T.Mesh(new T.RingGeometry(.055,.075,24),mat({color:'#dedad3',metalness:.4,roughness:.4,side:T.DoubleSide}));rim.rotation.x=Math.PI/2;rim.position.set(x,2.944,z);G.add(rim);if(potOn&&sl<5){sl++;const spt=new T.SpotLight(K,SC==='dinner'?.5:1.1,5,.7,.6,1.5);spt.position.set(x,2.9,z);spt.target.position.set(x,0,z);G.add(spt);G.add(spt.target)}})}
@@ -139,6 +139,7 @@ function build(sp){lastSpec=sp;const SC=sp.scene||'auto';const TODx=(SC==='dinne
    if(extras.includes('ro')){const r1=new T.Mesh(new T.CylinderGeometry(.009,.011,.2,16),fm);r1.position.set(cx-sw/2-(extras.includes('soap')?.13:.07),ty+.1,zb-.03);par.add(r1)}})}
  function run3(x0,z0,len,dir,opts={}){const n=Math.max(1,Math.round(len/.6)),w=len/n;const grp=new T.Group();const skipU=opts.skipU||[];
   for(let i=0;i<n;i++){const c=w*i+w/2;const isCook=opts.cook!=null&&Math.abs(c-opts.cook)<w*.6&&n>2;const si=opts.sink!=null?Math.min(n-1,Math.max(0,Math.floor(opts.sink/w))):-1;const isSink=i===si;
+   if(isCook&&!MK.cook){const m=new T.Object3D();m.position.set(c,H0+BH+CT,BD/2);grp.add(m);MK.cook=m}if(isSink&&!MK.sink){const m=new T.Object3D();m.position.set(c,H0+BH+CT,BD/2);grp.add(m);MK.sink=m}
    if(isCook)drawers(grp,c,w,H0,BH,BD);else cabinet(grp,c,w,H0,BH,BD,'base',i);
    if(isSink){{const fc=sp.fcol||'#141416';const dk=new T.Color(fc).getHSL({}).l<.2;const fm=mat({color:fc,metalness:dk?.3:1,roughness:dk?.45:.22});const sk=sp.sink||'work';const sw=(sk==='work'||sk==='gun'||sk==='fire'||sk==='copper'||sk==='ssd')?.82:.72;sinkUnit(grp,c,H0+BH+CT,.08,sw,.44,sk,BD+.02,sp.fau||'pull',fm,sp.plx||[])}
     if(has('tap')){const r=new T.Mesh(new T.TorusGeometry(.022,.004,8,24),mat({color:'#3ddc84',emissive:'#3ddc84',emissiveIntensity:1.5}));r.position.set(c,H0+BH+CT+.3,.095);grp.add(r)}
@@ -179,7 +180,7 @@ function build(sp){lastSpec=sp;const SC=sp.scene||'auto';const TODx=(SC==='dinne
  if(side>0){box(BD,BH,BD,carcM,BD/2,H0+BH/2,BD/2);P('counter',()=>box(BD+.02,CT,BD+.02,topM,BD/2,H0+BH+CT/2,BD/2));run3(0,BD+side,side,'z',{sink:side*.5,flip:true,herb:side*.5})}
  if(lay==='U')run3(run,.75,side*.85,'z',{noUpper:true});
  if(lay==='G')run3(backLen,2.5,backLen,'-x',{noUpper:true,sink:backLen*.5});
- if(lay==='LI'){PART='island';const iw=Math.min(2.6,run*.52),ig=new T.Group(),iD=.95;
+ if(lay==='LI'){PART='island';const iw=Math.min(2.6,run*.52),ig=new T.Group(),iD=.95;{const m=new T.Object3D();m.position.set(0,H0+BH+CT,.12);ig.add(m);MK.island=m}
   const sub=new T.Group();sub.rotation.y=Math.PI;ig.add(sub);const n=Math.max(2,Math.round(iw/.6)),w=iw/n;
   for(let i=0;i<n;i++){const c=-iw/2+w*i+w/2;if(i%2)drawers(sub,c,w,H0,BH,iD/2);else cabinet(sub,c,w,H0,BH,iD/2,'base',i)}
   box(iw,BH,iD/2,carcM,0,H0+BH/2,iD/4,ig);box(iw,H0,iD-.1,mat({color:'#1d1d20'}),0,H0/2,0,ig);
@@ -206,16 +207,20 @@ function build(sp){lastSpec=sp;const SC=sp.scene||'auto';const TODx=(SC==='dinne
  if(auto||!base)home();
  const e=ease(openT);anim.forEach(a=>a(e));
 }
-function bounds(){const run=Math.max(2.4,(lastSpec?lastSpec.len:16)*.3048);return{x0:.75,x1:run-.4,z0:.95,z1:3.9}}
+function bounds(){const run=Math.max(2.4,(lastSpec?lastSpec.len:16)*.3048);return{x0:.45,x1:run-.2,z0:.72,z1:4.2}}
 function move(f,st){const dx=-Math.sin(yaw)*f+Math.cos(yaw)*st,dz=-Math.cos(yaw)*f-Math.sin(yaw)*st;const b=bounds();C.position.x=Math.min(b.x1,Math.max(b.x0,C.position.x+dx));C.position.z=Math.min(b.z1,Math.max(b.z0,C.position.z+dz))}
 function setWalk(v){walk=v;O.enabled=!v;if(v){auto=false;const run=Math.max(2.4,(lastSpec?lastSpec.len:16)*.3048);C.position.set(run*.55,1.62,lastSpec&&lastSpec.lay==='LI'?3.6:2.6);yaw=0;pitch=-.12;C.fov=62}else{C.fov=40;home();C.position.set(O.target.x+base.r*.3,1.9,O.target.z+base.r*.9);C.lookAt(O.target)}C.updateProjectionMatrix()}
+function focus(n){const m=MK[n];if(!m)return false;setWalk(true);G.updateMatrixWorld(true);const p=m.getWorldPosition(new T.Vector3());const run=Math.max(2.4,(lastSpec?lastSpec.len:16)*.3048);let cam;
+ if(n==='floor'){cam=new T.Vector3(p.x,1.7,p.z+1.9)}else if(n==='wall'){cam=new T.Vector3(p.x,1.6,p.z+3.2)}else{const a=m.localToWorld(new T.Vector3(0,0,1)).sub(p);a.y=0;a.normalize();const ctr=new T.Vector3(run/2,0,2.1);const c1=p.clone().addScaledVector(a,1.05),c2=p.clone().addScaledVector(a,-1.05);c1.y=c2.y=0;cam=(c1.distanceTo(ctr)<=c2.distanceTo(ctr)?c1:c2);cam.y=1.55}
+ C.position.copy(cam);const d=p.clone().sub(cam);yaw=Math.atan2(-d.x,-d.z);pitch=Math.max(-1.1,Math.atan2(d.y,Math.hypot(d.x,d.z)));return true}
 function pick(cx,cy){const r=R.domElement.getBoundingClientRect();const v=new T.Vector2((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);const rc=new T.Raycaster();rc.setFromCamera(v,C);const hits=rc.intersectObjects(G.children,true);for(const h of hits){let o=h.object;while(o&&!o.userData.part)o=o.parent;if(o&&o.userData.part){flash(h.object);onPick&&onPick(o.userData.part,cx-r.left,cy-r.top);return}}}
 function flash(m){const mt=m.material;if(!mt||!mt.emissive)return;if(hl)hl();const e=mt.emissive.clone(),k=mt.emissiveIntensity;mt.emissive.set(0xF5A33A);mt.emissiveIntensity=.35;const t=setTimeout(()=>{mt.emissive.copy(e);mt.emissiveIntensity=k;hl=null},700);hl=()=>{clearTimeout(t);mt.emissive.copy(e);mt.emissiveIntensity=k}}
 let pd=null;function bind(){const d=R.domElement;d.style.touchAction='none';d.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY,yaw,pitch}});
  d.addEventListener('pointermove',e=>{if(walk&&pd){yaw=pd.yaw-(e.clientX-pd.x)*.005;pitch=Math.max(-1,Math.min(.6,pd.pitch-(e.clientY-pd.y)*.004))}});
  d.addEventListener('pointerup',e=>{if(pd&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)<6)pick(e.clientX,e.clientY);pd=null});
+ d.addEventListener('wheel',e=>{if(walk){e.preventDefault();move(-e.deltaY*.002,0)}},{passive:false});
  addEventListener('keydown',e=>{if(walk&&/^(w|a|s|d|arrow)/i.test(e.key)){keys[e.key.toLowerCase()]=1;e.preventDefault()}});addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0})}
-window.HK3D={init:c=>{init(c);bind()},walk:setWalk,move:(f,st)=>move(f*.35,st*.35),turn:a=>{yaw+=a},onPick:f=>{onPick=f},light:v=>{TOD=v;if(lastSpec)build(lastSpec)},isWalk:()=>walk,render:sp=>{if(!R)return;build(sp)},
+window.HK3D={focus,spots:()=>Object.keys(MK),init:c=>{init(c);bind()},walk:setWalk,move:(f,st)=>move(f*.35,st*.35),turn:a=>{yaw+=a},onPick:f=>{onPick=f},light:v=>{TOD=v;if(lastSpec)build(lastSpec)},isWalk:()=>walk,render:sp=>{if(!R)return;build(sp)},
  open:v=>{openTarget=v?1:0;if(v&&auto){auto=false;home();C.position.set(O.target.x+base.r*.35,1.7,O.target.z+base.r*.85)}},
  night:v=>{TOD=v?'night':'day';if(lastSpec)build(lastSpec)},
  view:v=>{if(walk)setWalk(false);auto=false;home();const Tg=O.target,r=base.r;if(v==='front'){C.position.set(Tg.x,1.55,Tg.z+r)}else if(v==='top'){C.position.set(Tg.x,7.2,Tg.z+1.6)}else{C.position.set(Tg.x+r*.75,2.2,Tg.z+r*.7)}O.update()},
