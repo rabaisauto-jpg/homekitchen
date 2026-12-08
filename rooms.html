@@ -97,10 +97,8 @@ input[type=range]{width:100%;accent-color:var(--gold)}
   <div class="k3" id="k3"><div class="load" id="ld">Loading 3D…</div>
    <div class="cu" id="cu">
     <button class="cub" data-v="orbit">🔄 <span data-t="Orbit|Orbite">Orbit</span></button>
-    <button class="cub" data-v="walk">🚶 <span data-t="Walk in|Entrer">Walk in</span></button>
-    <button class="cub" data-v="up">⬆️ <span data-t="Ceiling|Plafond">Ceiling</span></button>
-    <button class="cub" data-v="feat">✨ <span data-t="Feature wall|Mur vedette">Feature wall</span></button>
-    <button class="cub" data-v="top">⬇️ <span data-t="Top|Dessus">Top</span></button>
+    <button class="cub" data-v="walk" style="background:var(--gold);color:var(--navy)">🚶 <span>Walk inside</span></button><span id="spots" style="display:contents"></span>
+            <button class="cub" data-v="top">⬇️ <span data-t="Top|Dessus">Top</span></button>
     <button class="cub" id="tod">☀️ <span>Day</span></button>
     <button class="cub" id="snap">📸 <span data-t="Photo|Photo">Photo</span></button>
    </div>
@@ -140,6 +138,6 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="rooms.js?v=1"></script>
+<script src="rooms.js?v=2"></script>
 </body>
 </html>
