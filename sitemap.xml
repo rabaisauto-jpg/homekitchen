@@ -19,5 +19,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://homekitchen.ca/"/>
   </url>
   <url><loc>https://homekitchen.ca/rooms.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://homekitchen.ca/kitchen-renovation-cost-ottawa.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://homekitchen.ca/kitchen-renovation-cost-ottawa.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="en" href="https://homekitchen.ca/kitchen-renovation-cost-ottawa.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://homekitchen.ca/renovation-cuisine-prix-gatineau.html"/></url>
+  <url><loc>https://homekitchen.ca/renovation-cuisine-prix-gatineau.html</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.8</priority><xhtml:link rel="alternate" hreflang="en" href="https://homekitchen.ca/kitchen-renovation-cost-ottawa.html"/><xhtml:link rel="alternate" hreflang="fr" href="https://homekitchen.ca/renovation-cuisine-prix-gatineau.html"/></url>
 </urlset>
